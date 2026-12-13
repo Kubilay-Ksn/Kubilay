@@ -252,7 +252,7 @@ a{color:inherit}
   position:fixed;z-index:100;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));
   transform:translateX(-50%);
   width:min(calc(100% - 28px),440px);height:66px;border-radius:999px;padding:5px;
-  display:none;grid-template-columns:repeat(5,1fr);
+  display:none;grid-template-columns:repeat(4,1fr);
   transition:height .5s var(--ease-ios),width .6s var(--ease-ios);
 }
 .tabbar a{
@@ -1462,6 +1462,41 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   .effort{grid-template-columns:1fr;gap:.2rem}
   .effort dd{margin-bottom:.7rem}
 }
+/* ═══════ Preise ═══════ */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-lg);padding:clamp(1.5rem,2.4vw,2rem);box-shadow:var(--shadow-card)}
+.plan.best{box-shadow:0 0 0 2px var(--accent),var(--shadow-card)}
+.plan-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:30px}
+.plan h3{font:700 1.5rem/1.15 var(--font-display);letter-spacing:-.028em}
+.plan-tag{font-size:.8125rem;font-weight:600;letter-spacing:-.005em;padding:.35rem .7rem;border-radius:999px;background:var(--accent);color:var(--on-accent);white-space:nowrap}
+.plan-for{color:var(--label-2);margin:.6rem 0 1.4rem;min-height:3em}
+.plan-price{font:700 clamp(2.5rem,4vw,3.25rem)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.plan-once{display:block;font-size:.9375rem;color:var(--label-2);margin-top:.45rem}
+.plan-rent{font-size:.9375rem;line-height:1.42;margin:.9rem 0 1.4rem;padding-top:.9rem;border-top:1px solid var(--sep);min-height:calc(4.26em + .9rem);color:var(--label-2)}
+.plan-rent b{color:var(--label);font-weight:600}
+.plan .btn{width:100%}
+.btn-quiet{background:var(--fill);color:var(--label)}
+.btn-quiet:hover{background:color-mix(in srgb,var(--label) 12%,transparent)}
+.plan ul{list-style:none;display:grid;gap:.75rem;margin-top:1.5rem}
+.plan li{display:flex;gap:.65rem;align-items:flex-start;font-size:1rem;line-height:1.4;letter-spacing:-.016em}
+.plan li .icon{width:1.15rem;height:1.15rem;margin-top:.12rem;color:var(--green);stroke-width:2.4}
+.plan li.plus{font-weight:600}
+.plan li.plus .icon{color:var(--accent)}
+.extras{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.4rem clamp(1.5rem,4vw,3.5rem);background:var(--card);border-radius:var(--r-lg);padding:clamp(1.5rem,2.4vw,2rem);box-shadow:var(--shadow-card)}
+.extras h3{font:700 1.5rem/1.2 var(--font-display);letter-spacing:-.028em;text-wrap:balance}
+.extras dl > div{display:flex;justify-content:space-between;align-items:baseline;gap:1.2rem;padding:.8rem 0;border-top:1px solid var(--sep)}
+.extras dl > div:first-child{border-top:0;padding-top:.2rem}
+.extras dl > div:last-child{padding-bottom:0}
+.extras dt small{display:block;font-size:.9375rem;color:var(--label-2)}
+.extras dd{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan-note{font-size:.9375rem;color:var(--label-2);margin-top:1.4rem;max-width:72ch}
+@media (max-width:980px){
+  .plans{grid-template-columns:minmax(0,1fr);max-width:620px;margin:0 auto}
+  .plan-for,.plan-rent{min-height:0}
+  .extras,.plan-note{max-width:620px;margin-left:auto;margin-right:auto}
+  .extras{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:480px){.extras dl > div{display:block}.extras dd{text-align:left;margin-top:.15rem;white-space:normal}}
 </style>
 </head>
 <body>
@@ -1514,9 +1549,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     </a>
     <nav class="toplinks" aria-label="Hauptnavigation">
       <span class="lens" aria-hidden="true"></span>
-      <a href="#services" data-key="services">Leistungen</a>
-      <a href="#prozess" data-key="prozess">Prozess</a>
       <a href="#about" data-key="about">Über mich</a>
+      <a href="#preise" data-key="preise">Preise</a>
       <a href="#faq" data-key="faq">FAQ</a>
     </nav>
     <div class="top-right">
@@ -1535,9 +1569,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 <nav class="tabbar glass" data-refract aria-label="Bereiche">
   <span class="lens" aria-hidden="true"></span>
   <a href="#home" data-key="home"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><span>Start</span></a>
-  <a href="#services" data-key="services"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Leistungen</span></a>
-  <a href="#prozess" data-key="prozess"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg><span>Prozess</span></a>
   <a href="#about" data-key="about"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>Über mich</span></a>
+  <a href="#preise" data-key="preise"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>Preise</span></a>
   <a href="#kontakt" data-key="kontakt"><svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg><span>Kontakt</span></a>
 </nav>
 
@@ -1892,125 +1925,6 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   </div>
 </section>
 
-<!-- ═══════ Services ═══════ -->
-<section class="section-tight" id="services" data-tab="services" data-nav="services">
-  <div class="wrap">
-    <h2 class="duo reveal">Was ich für dich tue. <span>Damit du online gefunden wirst – und weniger Zeit mit Handarbeit verlierst.</span></h2>
-  </div>
-  <div class="gallery reveal" data-autoplay>
-    <ul class="g-track" aria-label="Leistungen Galerie">
-      <li class="g-item feat f-web">
-        <div class="feat-copy">
-          <div class="tile cyan" aria-hidden="true"><svg class="icon"><use href="#i-code"/></svg></div>
-          <h3>Webentwicklung</h3>
-          <p>Schnelle, moderne Websites und Web-Apps – maßgeschneidert. Kein Template, kein Kompromiss.</p>
-          <div class="links"><a class="pill" href="#kontakt">Projekt anfragen</a><a class="more" href="#story">So läuft’s ab ›</a></div>
-        </div>
-        <div class="feat-viz" aria-hidden="true">
-          <div class="mini-win">
-            <div class="mini-bar"><i></i><i></i><i></i><b></b></div>
-            <div class="mini-body"><span class="sk h"></span><span class="sk w1"></span><span class="sk w2"></span><span class="sk w3"></span></div>
-          </div>
-        </div>
-      </li>
-      <li class="g-item feat f-ui">
-        <div class="feat-copy">
-          <div class="tile violet" aria-hidden="true"><svg class="icon"><use href="#i-bolt"/></svg></div>
-          <h3>Automatisierungen</h3>
-          <p>Anfragen, Termine, Erinnerungen und Rückmeldungen laufen automatisch – du verlierst keinen Kunden mehr und gewinnst Stunden pro Woche zurück.</p>
-          <div class="links"><a class="pill" href="#kontakt">Projekt anfragen</a><a class="more" href="#prozess">Zum Prozess ›</a></div>
-        </div>
-        <div class="feat-viz" aria-hidden="true"><div class="screens"><i></i><i></i><i></i></div></div>
-      </li>
-      <li class="g-item feat f-brand">
-        <div class="feat-copy">
-          <div class="tile orange" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"/></svg></div>
-          <h3>Branding &amp; Identität</h3>
-          <p>Logo, Farben, Typografie, Stil – eine visuelle Sprache, die dein Unternehmen unverwechselbar macht.</p>
-          <div class="links"><a class="pill" href="#kontakt">Projekt anfragen</a><a class="more" href="#about">Über mich ›</a></div>
-        </div>
-        <div class="feat-viz" aria-hidden="true"><div class="swatches"><i></i><i></i><i></i><i></i></div></div>
-      </li>
-      <li class="g-item feat f-mkt">
-        <div class="feat-copy">
-          <div class="tile green" aria-hidden="true"><svg class="icon"><use href="#i-chart"/></svg></div>
-          <h3>Digital Marketing</h3>
-          <p>Sichtbarkeit, die konvertiert. SEO, Content-Strategie und Kampagnen, die echte Ergebnisse liefern.</p>
-          <div class="links"><a class="pill" href="#kontakt">Projekt anfragen</a><a class="more" href="#faq">Häufige Fragen ›</a></div>
-        </div>
-        <div class="feat-viz" aria-hidden="true"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="bubble">↑ Anfragen</span></div>
-      </li>
-    </ul>
-    <div class="wrap g-controls">
-      <button type="button" class="paddle small g-play" aria-label="Automatisches Weiterblättern pausieren"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
-      <div class="paddles">
-        <button type="button" class="paddle" data-dir="-1" aria-label="Zurück"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-        <button type="button" class="paddle" data-dir="1" aria-label="Weiter"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ Process ═══════ -->
-<section class="section" id="prozess" data-tab="prozess" data-nav="prozess">
-  <div class="wrap">
-    <h2 class="duo reveal">Wie wir zusammenarbeiten. <span>Kein Chaos, keine Überraschungen.</span></h2>
-    <p class="lead duo-lead reveal">Klare Schritte, transparente Kommunikation – du weißt immer, wo wir stehen.</p>
-    <div class="flow-wrap" id="flow">
-      <svg class="flow-svg" aria-hidden="true">
-        <defs><linearGradient id="flowGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
-          <stop offset="0" style="stop-color:var(--g1)"/><stop offset=".55" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g3)"/>
-        </linearGradient></defs>
-        <path class="flow-base"/><path class="flow-glow"/><path class="flow-line"/>
-        <g class="flow-c"><circle class="flow-halo" r="12"/><circle class="flow-comet" r="5"/></g>
-      </svg>
-      <ol class="flow">
-        <li class="fstep">
-          <div class="fnode" aria-hidden="true">01</div>
-          <article class="fcard">
-            <div class="fviz" aria-hidden="true"><div class="v-call"><span class="av">Du</span><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="av k">K</span></div></div>
-            <h3>Erstgespräch</h3>
-            <p>Wir besprechen deine Ziele, Zielgruppe und was du dir vorstellst. Kostenlos und unverbindlich.</p>
-            <span class="fchip">Kostenlos &amp; unverbindlich</span>
-            <span class="fbig" data-n="01" aria-hidden="true">01</span>
-          </article>
-        </li>
-        <li class="fstep r">
-          <div class="fnode" aria-hidden="true">02</div>
-          <article class="fcard">
-            <div class="fviz" aria-hidden="true"><div class="v-doc"><span class="dl"></span><span class="dl"></span><span class="dl"></span><span class="dl"></span><span class="stamp">FESTPREIS ✓</span></div></div>
-            <h3>Konzept &amp; Angebot</h3>
-            <p>Du bekommst ein klares Konzept mit Zeitplan und festem Preis – keine versteckten Kosten.</p>
-            <span class="fchip">Fester Preis</span>
-            <span class="fbig" data-n="02" aria-hidden="true">02</span>
-          </article>
-        </li>
-        <li class="fstep">
-          <div class="fnode" aria-hidden="true">03</div>
-          <article class="fcard">
-            <div class="fviz" aria-hidden="true"><div class="v-ui"><b class="u1"></b><b class="u2"></b><b class="u3"></b><b class="u4"></b><i class="cursor"></i></div></div>
-            <h3>Design &amp; Entwicklung</h3>
-            <p>Ich arbeite schnell und halte dich auf dem Laufenden. Feedback-Runden inklusive.</p>
-            <span class="fchip">Feedback-Runden inklusive</span>
-            <span class="fbig" data-n="03" aria-hidden="true">03</span>
-          </article>
-        </li>
-        <li class="fstep r">
-          <div class="fnode" aria-hidden="true">04</div>
-          <article class="fcard">
-            <div class="fviz" aria-hidden="true"><div class="v-launch"><div class="bar"><i></i></div><span class="live"><em></em>Live</span>
-              <s class="spark" style="--a:-70deg"></s><s class="spark" style="--a:-40deg;--c:var(--g1)"></s><s class="spark" style="--a:-15deg;--c:var(--g3)"></s><s class="spark" style="--a:15deg"></s><s class="spark" style="--a:40deg;--c:var(--g1)"></s><s class="spark" style="--a:70deg;--c:var(--g3)"></s></div></div>
-            <h3>Launch &amp; Betreuung</h3>
-            <p>Live-Gang, Einweisung und laufende Unterstützung – ich lasse dich nicht allein.</p>
-            <span class="fchip">Laufende Betreuung</span>
-            <span class="fbig" data-n="04" aria-hidden="true">04</span>
-          </article>
-        </li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <!-- ═══════ About ═══════ -->
 <section class="section alt" id="about" data-tab="about" data-nav="about">
   <div class="wrap about-grid">
@@ -2040,7 +1954,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Gefunden bei Google.</b> Aufgebaut, damit dich Leute in deiner Stadt finden.</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Ein klarer Weg zur Anfrage.</b> Anrufen, WhatsApp, Termin: ein Klick.</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Auf Wunsch Automatisierungen.</b> Anfragen, Termine und Erinnerungen laufen von selbst.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Einweisung und Betreuung nach dem Launch.</b> Antwort auf Fragen innerhalb von 24 Stunden.</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Einweisung und 30 Tage Hilfe nach dem Launch.</b> Danach auf Wunsch Betreuung für 29&nbsp;€ im Monat.</span></li>
         </ul>
       </div>
       <div class="card reveal" style="--d:1">
@@ -2049,7 +1963,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
           <dt class="you">Du</dt><dd>Schickst mir Infos, Fotos und was dir wichtig ist. Per WhatsApp, wie es dir passt.</dd>
           <dt>Ich</dt><dd>Mache alles andere: Konzept, Design, Texte, Technik, Google, Live-Gang.</dd>
           <dt class="you">Du</dt><dd>Schaust dir die Zwischenstände an und sagst, was du ändern willst.</dd>
-          <dt>Ich</dt><dd>Ändere es, bis es passt. Und bin danach weiter für dich da.</dd>
+          <dt>Ich</dt><dd>Setze deine Änderungen um. Online geht die Seite erst, wenn du sie freigibst.</dd>
         </dl>
       </div>
     </div>
@@ -2068,8 +1982,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     <div class="routers">
       <article class="router reveal">
         <div class="tile green" aria-hidden="true"><svg class="icon"><use href="#i-loop"/></svg></div>
-        <h3>Feedback, bis es passt.</h3>
-        <p>Feedback-Runden sind fest im Prozess eingebaut. Wir iterieren gemeinsam, bis du zu 100 % zufrieden bist – nicht bis ich fertig bin.</p>
+        <h3>Zahlen erst nach Freigabe.</h3>
+        <p>Du siehst die fertige Seite, bevor du zahlst. Gefällt sie dir nach den Korrekturrunden nicht, zahlst du nichts und sie geht nicht online.</p>
       </article>
       <article class="router reveal" style="--d:1">
         <div class="tile cyan" aria-hidden="true"><svg class="icon"><use href="#i-tag"/></svg></div>
@@ -2079,32 +1993,109 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
       <article class="router reveal" style="--d:2">
         <div class="tile violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></div>
         <h3>Termin-Garantie.</h3>
-        <p>Ist deine Website nicht zum vereinbarten Termin live, zahlst du 20 % weniger. Einzige Bedingung: Deine Inhalte liegen rechtzeitig vor.</p>
+        <p>In 7 Tagen online, bei Komplett in 14. Sonst zahlst du 20 % weniger. Einzige Bedingung: Die Frist zählt erst, wenn alle Inhalte da sind.</p>
       </article>
     </div>
   </div>
 </section>
 
+<!-- ═══════ Preise ═══════ -->
+<section class="section alt" id="preise" data-tab="preise" data-nav="preise">
+  <div class="wrap">
+    <h2 class="duo reveal">Drei Pakete, feste Preise. <span>Du zahlst erst, wenn dir die Seite gefällt.</span></h2>
+    <div class="plans">
+      <article class="plan reveal" style="--d:0">
+        <div class="plan-top"><h3>Start</h3></div>
+        <p class="plan-for">Wer deinen Namen sucht, findet dich und ruft an.</p>
+        <p class="plan-price">490&nbsp;€</p>
+        <span class="plan-once">einmalig, Festpreis</span>
+        <p class="plan-rent">Dieses Paket gibt es nur zum Kauf.</p>
+        <a href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Paket%20Start.%20Mein%20Betrieb%3A%20" class="btn btn-quiet" aria-label="Paket Start per WhatsApp anfragen">Per WhatsApp anfragen</a>
+        <ul>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>1 Seite, zuerst fürs Handy gebaut</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Texte schreibe ich</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Anruf- und WhatsApp-Knopf</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Öffnungszeiten und Anfahrt</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Impressum und Datenschutz</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bei Google angemeldet</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Domain auf deinen Namen</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>1 Korrekturrunde</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>In 7 Tagen online</span></li>
+        </ul>
+      </article>
+      <article class="plan best reveal" style="--d:1">
+        <div class="plan-top"><h3>Anfragen</h3><span class="plan-tag">Empfohlen</span></div>
+        <p class="plan-for">Für Betriebe, die mit ihrer Leistung in ihrer Stadt gefunden werden wollen.</p>
+        <p class="plan-price">990&nbsp;€</p>
+        <span class="plan-once">einmalig, Festpreis</span>
+        <p class="plan-rent"><b>Oder mieten: 79&nbsp;€ im Monat</b> und einmalig 190&nbsp;€. Mit Hosting und kleinen Änderungen. Nach 24 Monaten gehört sie dir.</p>
+        <a href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Paket%20Anfragen.%20Mein%20Betrieb%3A%20" class="btn btn-primary" aria-label="Paket Anfragen per WhatsApp anfragen">Per WhatsApp anfragen</a>
+        <ul>
+          <li class="plus"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Alles aus Start</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bis 6 Seiten, eine je Leistung</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Google-Eintrag eingerichtet</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>QR-Karte für Google-Bewertungen</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>2 Funktionen nach Wahl, zum Beispiel Terminanfrage mit Foto oder automatische Antwort</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Karriereseite oder Speisekarte</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>2 Korrekturrunden</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>In 7 Tagen online</span></li>
+        </ul>
+      </article>
+      <article class="plan reveal" style="--d:2">
+        <div class="plan-top"><h3>Komplett</h3></div>
+        <p class="plan-for">Für Betriebe mit Kunden in mehreren Orten, mit Fotos aus deinem Betrieb.</p>
+        <p class="plan-price">1.490&nbsp;€</p>
+        <span class="plan-once">einmalig, Festpreis</span>
+        <p class="plan-rent"><b>Oder mieten: 99&nbsp;€ im Monat</b> und einmalig 290&nbsp;€. Mit Hosting und kleinen Änderungen. Nach 24 Monaten gehört sie dir.</p>
+        <a href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20interessiere%20mich%20f%C3%BCr%20das%20Paket%20Komplett.%20Mein%20Betrieb%3A%20" class="btn btn-quiet" aria-label="Paket Komplett per WhatsApp anfragen">Per WhatsApp anfragen</a>
+        <ul>
+          <li class="plus"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Alles aus Anfragen</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bis 12 Seiten, auch für Nachbarorte</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Fototermin bei dir im Betrieb</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>3 statt 2 Funktionen</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Apple Karten, Bing und Branchenverzeichnisse</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Messung vorher und nachher: So wirst du bei Google und in KI-Antworten gefunden</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>In 14 Tagen online</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="extras reveal">
+      <h3>Dazu, wenn du es brauchst</h3>
+      <dl>
+        <div><dt>Betreuung nach dem Kauf<small>Hosting und kleine Änderungen, monatlich kündbar</small></dt><dd>29&nbsp;€ im Monat</dd></div>
+        <div><dt>Fototermin<small>Bei Komplett schon dabei</small></dt><dd>120&nbsp;€</dd></div>
+        <div><dt>Weitere Funktion<small>Zum Beispiel Terminerinnerungen</small></dt><dd>290&nbsp;€ + 19&nbsp;€ im Monat</dd></div>
+        <div><dt>Weitere Ortsseite<small>Für jede Stadt, in der du Kunden suchst</small></dt><dd>90&nbsp;€</dd></div>
+      </dl>
+    </div>
+    <p class="plan-note reveal">Angebot für Betriebe und Selbstständige. Die Frist zählt ab dem Tag, an dem alle Inhalte da sind. Die Domain läuft auf deinen Namen und kostet meist 10 bis 20&nbsp;€ im Jahr.</p>
+  </div>
+</section>
+
 <!-- ═══════ FAQ ═══════ -->
-<section class="section alt" id="faq" data-tab="kontakt" data-nav="faq">
+<section class="section" id="faq" data-tab="kontakt" data-nav="faq">
   <div class="wrap">
     <h2 class="duo reveal">Häufige Fragen. <span>Was du vielleicht noch wissen willst.</span></h2>
     <div class="faq card reveal">
       <details>
         <summary>Was kostet eine Website bei KSKN Studio?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Das hängt vom Umfang ab – deshalb starten wir mit einem kostenlosen Erstgespräch. Danach bekommst du ein Konzept mit einem festen Preis. Der gilt dann auch: keine Nachforderungen, keine versteckten Kosten.</p></div>
+        <div class="ans"><p>Eine Seite kostet 490&nbsp;€, bis 6 Seiten 990&nbsp;€ und bis 12 Seiten 1.490&nbsp;€. Die beiden größeren Pakete kannst du auch mieten, ab 79&nbsp;€ im Monat. Was drin ist, steht oben bei den <a href="#preise">Preisen</a>. Im kostenlosen Erstgespräch klären wir, welches Paket zu dir passt, und der Preis gilt dann auch.</p></div>
       </details>
       <details>
         <summary>Wie lange dauert es, bis meine Website fertig ist?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Im Schnitt liefere ich in etwa 3 Tagen – nicht in Monaten. Der genaue Termin steht im Konzept, bevor das Projekt startet – und er ist garantiert: Ist die Seite nicht rechtzeitig live, zahlst du 20 % weniger (sofern deine Inhalte pünktlich da sind).</p></div>
+        <div class="ans"><p>Im Schnitt etwa 3 Tage. Garantiert sind 7 Tage, beim Paket Komplett 14. Schaffe ich das nicht, zahlst du 20 % weniger: beim Kauf auf den Preis, bei der Miete auf die Startgebühr. Die Frist zählt, sobald alle Inhalte da sind. Zeit, in der ich auf deine Rückmeldung warte, zählt nicht mit.</p></div>
+      </details>
+      <details>
+        <summary>Was passiert, wenn ich miete?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>Du zahlst eine Startgebühr und 24 Monate lang einen festen Betrag. Hosting und kleine Änderungen sind dabei. Nach den 24 Monaten gehört die Website dir und die Miete endet. Wenn du magst, buchst du danach die Betreuung für 29&nbsp;€ im Monat. Insgesamt zahlst du beim Mieten etwas mehr als beim Kauf, dafür musst du nicht alles auf einmal zahlen.</p></div>
       </details>
       <details>
         <summary>Was, wenn mir das Design nicht gefällt?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Dann ändern wir es. Feedback-Runden sind fester Bestandteil des Prozesses – du siehst Zwischenstände und entscheidest mit, bis es genau passt.</p></div>
+        <div class="ans"><p>Dann ändern wir es. Bei Start ist eine Korrekturrunde drin, bei Anfragen und Komplett sind es zwei. Du zahlst erst, wenn du die Seite freigibst. Gefällt sie dir dann immer noch nicht, zahlst du nichts.</p></div>
       </details>
       <details>
         <summary>Betreust du die Website auch nach dem Launch?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Ja. Launch, Einweisung und laufende Unterstützung gehören dazu. Du wirst nach dem Live-Gang nicht allein gelassen – und bekommst auf Fragen innerhalb von 24 Stunden eine Antwort.</p></div>
+        <div class="ans"><p>Ja. Einweisung und 30 Tage Hilfe nach dem Livegang sind immer dabei. Danach kannst du die Betreuung für 29&nbsp;€ im Monat buchen, mit Hosting und kleinen Änderungen bis 15 Minuten im Monat. Sie ist monatlich kündbar und kein Muss. Bei der Miete ist sie schon drin.</p></div>
       </details>
       <details>
         <summary>Mit wem arbeite ich zusammen?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
@@ -2359,71 +2350,6 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     heroInner.style.opacity = 1 - p * 1.1;
   }
 
-  /* ───── Process timeline ───── */
-  // A serpentine path is drawn through the step nodes; it draws itself with scroll,
-  // a comet rides its tip, and each step wakes up when the comet reaches it.
-  const flow = $('#flow'), fSvg = $('.flow-svg', flow), fSteps = $$('.fstep', flow), fNodes = $$('.fnode', flow);
-  const fBase = $('.flow-base', fSvg), fGlow = $('.flow-glow', fSvg), fLine = $('.flow-line', fSvg), fComet = $('.flow-c', fSvg);
-  const fGrad = $('#flowGrad');
-  let fPts = [], fSamples = [], fLen = 0, fTarget = -1e4, fCur = -1e4, fRun = false;
-  function buildFlow() {
-    const box = flow.getBoundingClientRect(), w = box.width, h = box.height;
-    fPts = fNodes.map(n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top]; });
-    const swing = innerWidth > 900 ? Math.min(240, w * .22) : 0;
-    let d = `M${fPts[0][0]},${fPts[0][1]}`;
-    for (let i = 1; i < fPts.length; i++) {
-      const a = fPts[i - 1], b = fPts[i], dy = b[1] - a[1], s = fSteps[i - 1].classList.contains('r') ? -swing : swing;
-      d += ` C${a[0] + s},${a[1] + dy * .5} ${b[0] - s},${b[1] - dy * .5} ${b[0]},${b[1]}`;
-    }
-    fSvg.setAttribute('width', w); fSvg.setAttribute('height', h); fSvg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    fGrad.setAttribute('y1', fPts[0][1]); fGrad.setAttribute('y2', fPts[fPts.length - 1][1]);
-    [fBase, fGlow, fLine].forEach(p => p.setAttribute('d', d));
-    fLen = fLine.getTotalLength();
-    fSamples = [];
-    for (let l = 0; l <= fLen; l += 4) fSamples.push([l, fLine.getPointAtLength(l).y]);
-    fSamples.push([fLen, fLine.getPointAtLength(fLen).y]);
-    [fGlow, fLine].forEach(p => p.style.strokeDasharray = `${fLen} ${fLen}`);
-    drawFlow(true);
-  }
-  function lenAtY(y) {   // y grows monotonically along the path → binary search
-    let lo = 0, hi = fSamples.length - 1;
-    if (y <= fSamples[0][1]) return 0;
-    if (y >= fSamples[hi][1]) return fLen;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; fSamples[m][1] < y ? lo = m : hi = m; }
-    const [l0, y0] = fSamples[lo], [l1, y1] = fSamples[hi];
-    return l0 + (l1 - l0) * ((y - y0) / ((y1 - y0) || 1));
-  }
-  function drawFlow(force) {
-    if (!fLen) return;
-    if (reduce) fCur = fTarget = 1e6;
-    const y0 = fPts[0][1], yN = fPts[fPts.length - 1][1];
-    const l = lenAtY(clamp(fCur, y0, yN)), off = (fLen - l) + '';
-    fLine.style.strokeDashoffset = off; fGlow.style.strokeDashoffset = off;
-    const pt = fLine.getPointAtLength(l);
-    fComet.setAttribute('transform', `translate(${pt.x},${pt.y})`);
-    fComet.style.opacity = fCur > y0 && fCur < yN + 40 ? 1 : 0;
-    fSteps.forEach((s, i) => s.classList.toggle('on', fCur >= fPts[i][1] - 6));
-  }
-  function flowTick() {
-    const diff = fTarget - fCur;
-    fCur = Math.abs(diff) < .5 || Math.abs(diff) > innerHeight * 3 ? fTarget : fCur + diff * .12;
-    drawFlow();
-    fRun = fCur !== fTarget;
-    if (fRun) requestAnimationFrame(flowTick);
-  }
-  function timeline(vh) {
-    const r = flow.getBoundingClientRect();
-    if (r.top > vh * 1.5 || r.bottom < -vh * .5) return;
-    fTarget = vh * .62 - r.top;
-    if (!fRun) { fRun = true; requestAnimationFrame(flowTick); }
-  }
-  buildFlow();
-  new ResizeObserver(() => { buildFlow(); }).observe(flow);
-  $$('.fcard', flow).forEach(c => c.addEventListener('pointermove', e => {
-    const r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }));
-
   /* ───── Word-by-word highlight ───── */
   const lead = $('#aboutLead');
   const words = lead.textContent.trim().split(/\s+/);
@@ -2553,7 +2479,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   function frame() {
     ticking = false;
     const y = scrollY, vh = innerHeight;
-    bars(y); hero(y, vh); spy(vh); timeline(vh); wordsFrame(vh); storyFrame(vh);
+    bars(y); hero(y, vh); spy(vh); wordsFrame(vh); storyFrame(vh);
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', req, { passive: true });
