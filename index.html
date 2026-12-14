@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KSKN Studio · Websites &amp; Automatisierung</title>
-<meta name="description" content="KSKN Studio – Websites, die Anfragen bringen, und Automatisierungen, die dir Arbeit abnehmen. In Ø 3 Tagen live, zum Festpreis, mit Termin-Garantie.">
+<meta name="description" content="KSKN Studio – Websites, die Anfragen bringen, und Automatisierungen, die dir Arbeit abnehmen. Festpreis ab 490 €, in 7 bis 14 Tagen online, mit Termin-Garantie.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" id="themeColor">
 <script>
@@ -269,7 +269,7 @@ a{color:inherit}
 .tabbar.min a span{opacity:0;max-height:0}
 
 /* ═══════ Hero ═══════ */
-.hero{position:relative;overflow:hidden;padding:140px 0 0}
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;align-items:center;padding:104px 0 40px}
 .aurora{position:absolute;inset:0;pointer-events:none;opacity:var(--aurora-op);
   -webkit-mask-image:linear-gradient(#000 50%,transparent 95%);mask-image:linear-gradient(#000 50%,transparent 95%)}
 .aurora i{position:absolute;border-radius:50%;width:62vmax;height:62vmax;animation:drift 24s ease-in-out infinite alternate}
@@ -281,17 +281,18 @@ a{color:inherit}
   50%{transform:translate3d(6vmax,4vmax,0) scale(1.12)}
   100%{transform:translate3d(-4vmax,7vmax,0) scale(.94)}
 }
-.hero-inner{position:relative;z-index:2;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:3rem clamp(2rem,4.5vw,4.5rem);align-items:center;will-change:transform,opacity}
+.hero-inner{position:relative;z-index:2;width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.4rem clamp(1.5rem,3vw,3rem);align-items:center;will-change:transform,opacity}
 
 /* Reading order (Z): headline → the product itself (sample site) → sub → primary action → reassurance → proof bar */
-.key{position:relative;color:var(--accent);white-space:nowrap}
 .scribble{position:absolute;left:-1%;width:102%;bottom:-.1em;height:.24em;overflow:visible;pointer-events:none}
 .scribble path{fill:none;stroke:var(--accent);stroke-width:6;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:draw .8s var(--ease-out) 1.05s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
-.hero h1 .hl-2{color:var(--label-3);font-size:.6em;letter-spacing:-.03em;margin-top:.45em;white-space:normal}
-.hero-sub{font-size:clamp(1.1875rem,1.6vw,1.375rem);line-height:1.4;color:var(--label-2);max-width:36ch;margin:1.7rem 0 2.1rem;letter-spacing:-.018em}
-.hero-sub b{color:var(--label);font-weight:600}
+.hero-fact{font-size:1.1875rem;line-height:1.4;letter-spacing:-.018em;color:var(--label);max-width:34ch;text-wrap:balance;margin:1.7rem 0 1.9rem}
+.hero-fact b{display:block;margin-bottom:.2rem;font:700 clamp(2.25rem,3.2vw,2.75rem)/1.1 var(--font-display);letter-spacing:-.035em}
+.hero-fact a{display:block;width:fit-content;margin-top:.3rem;font-size:.875rem;color:var(--label-2);text-decoration:none}
+.hero-fact a:hover,.src:hover{text-decoration:underline}
+.src{color:inherit}
 .hero-cta{display:flex;align-items:center;gap:.6rem 1.6rem;flex-wrap:wrap}
 .btn-lg{min-height:58px;padding:0 1.9rem;font-size:1.125rem}
 .cta-glint{box-shadow:0 14px 34px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
@@ -303,35 +304,17 @@ a{color:inherit}
 .reassure b{color:var(--label);font-weight:600}
 .reassure i{font-style:normal;opacity:.45}
 
-/* Showcase: the product itself. A sample website per industry, rebuilt in front of the visitor */
-.showcase{--ph:clamp(128px,11.5vw,160px);position:relative;padding:0 26px 34px 0;justify-self:stretch;min-width:0}
-.sc-pick{display:flex;align-items:center;gap:.7rem;margin-bottom:1rem;font-size:.9375rem;color:var(--label-2);flex-wrap:wrap}
-.sc-tabs{position:relative;display:flex;padding:3px;border-radius:999px;background:var(--fill)}
-.sc-tabs button{position:relative;z-index:1;border:0;background:none;cursor:pointer;height:36px;padding:0 1rem;border-radius:999px;
-  font:600 .9375rem/1 var(--font);letter-spacing:-.01em;color:var(--label-2);transition:color .25s;-webkit-tap-highlight-color:transparent}
-.sc-tabs button:hover,.sc-tabs button[aria-selected="true"]{color:var(--label)}
-.sc-tabs .lens{top:3px;height:calc(100% - 6px);background:var(--thumb);box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
-.sc-browser{border-radius:14px;overflow:hidden;background:#fff;
-  box-shadow:0 0 0 1px var(--sep),0 2px 6px rgba(0,0,0,.05),0 40px 80px -24px rgba(0,0,0,.28)}
-.sc-bar{height:34px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#ECECEF;border-bottom:1px solid rgba(0,0,0,.07)}
-.sc-bar i{width:10px;height:10px;border-radius:50%;background:#FF5F57}
-.sc-bar i:nth-child(2){background:#FEBC2E}.sc-bar i:nth-child(3){background:#28C840}
-.sc-url{margin:0 auto;transform:translateX(-17px);min-width:44%;height:20px;border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;gap:5px;
-  font:500 11px/1 var(--font);color:#55555A;letter-spacing:0}
-.sc-url svg{width:9px;height:9px}
-[data-theme="dark"] .sc-bar{background:#2C2C2F;border-color:rgba(255,255,255,.06)}
-[data-theme="dark"] .sc-url{background:#1C1C1E;color:#A1A1A6}
-[data-theme="dark"] .sc-browser{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -24px rgba(0,0,0,.8)}
+/* Die Handy-Ansicht der Beispielseite (im Film) */
 .sc-phone{position:absolute;right:0;bottom:0;width:var(--ph);border-radius:30px;padding:4px;
   background:linear-gradient(135deg,#6b6b70,#2c2c2e 12%,#1a1a1c 50%,#2c2c2e 88%,#6b6b70);box-shadow:0 30px 60px -16px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
 .sc-phone-screen{border-radius:26px;overflow:hidden;aspect-ratio:9/18.5;position:relative}
+.sc-phone-screen > img{width:100%;height:auto;margin-top:11%}
 .sc-phone-screen::before{content:"";position:absolute;top:6px;left:50%;width:34%;height:12px;margin-left:-17%;border-radius:8px;background:#000;z-index:3}
 
 /* the sample sites: three page designs, sized in container units so desktop and phone frames scale */
-.sc-browser,.sc-phone-screen{container-type:inline-size}
+.sc-phone-screen{container-type:inline-size}
 .ss{position:relative;overflow:hidden;background:var(--sb);color:var(--si);font-family:var(--sf);letter-spacing:-.01em;height:100%;
   transition:opacity .22s,filter .22s,transform .3s var(--ease-out)}
-.sc-browser .ss{aspect-ratio:16/10.4;font-size:2.15cqi}
 .sc-phone .ss{font-size:5.6cqi}
 .ss.out{opacity:0;filter:blur(6px);transform:scale(.99)}
 .ss > *{animation:ssIn .75s var(--ease-out) both;animation-delay:calc(var(--k,0) * 90ms)}
@@ -347,79 +330,6 @@ a{color:inherit}
 .ss h4{text-wrap:balance}
 .ss p{line-height:1.45;opacity:.78}
 
-/* Café · warm editorial: serif italics, an arched photograph, round details */
-.s-cafe{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto minmax(0,1fr);column-gap:2em;padding:1.5em 2em 1.7em}
-.s-cafe .ss-nav{grid-column:1/-1;margin-bottom:1em}
-.s-cafe .ss-logo{font:italic 700 1.35em/1 Georgia,serif}
-.s-cafe .c-copy{align-self:center}
-.s-cafe h4{font:italic 400 3.05em/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em;margin-bottom:.35em}
-.s-cafe h4 b{display:block;font-style:normal;font-weight:700}
-.s-cafe p{font-size:1.05em;margin-bottom:1.2em;max-width:28ch}
-.s-cafe .c-arch{border-radius:999px 999px 1em 1em;align-self:stretch;min-height:0}
-.s-cafe .c-thumbs{display:flex;align-items:center;gap:.6em;margin-top:1.3em;font-size:.9em;opacity:.85}
-.s-cafe .c-thumbs .ss-pic{width:4.2em;height:4.2em;border-radius:50%;flex:none;box-shadow:0 0 0 .2em var(--sb)}
-.s-cafe .c-thumbs .ss-pic + .ss-pic{margin-left:-1.4em}
-.s-cafe .c-thumbs span{margin-left:.4em}
-.sc-phone .s-cafe{display:flex;flex-direction:column;gap:.75em;padding:2.6em 1.1em 1.1em}
-.sc-phone .s-cafe .ss-nav{margin:0}
-.sc-phone .s-cafe .c-arch{height:40%;flex:none;border-radius:999px 999px .8em .8em}
-.sc-phone .s-cafe .c-thumbs{margin-top:.2em}
-.sc-phone .s-cafe h4{font-size:2em}
-.sc-phone .s-cafe p{font-size:.95em;margin:0}
-.sc-phone .s-cafe .ss-btn{width:100%}
-
-/* Metallbau · Handwerk-Playbook: Topbar, Anruf überall, Ort in der H1, Anfrage startet im Hero (Kacheln), Risiko-Zeile, Vertrauensleiste */
-.s-smith{display:flex;flex-direction:column}
-.s-smith svg{width:1.05em;height:1.05em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.s-smith .m-photo{position:absolute;inset:0 0 0 38%}
-.s-smith .m-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sb) 0%,rgba(14,13,12,.72) 28%,rgba(14,13,12,.08) 70%),linear-gradient(0deg,rgba(14,13,12,.9),transparent 26%)}
-.s-smith .m-top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:.55em 2.8em;background:var(--sa);color:#160B04;font:600 .7em/1 var(--font);letter-spacing:.01em}
-.s-smith .m-top span{display:inline-flex;align-items:center;gap:.45em}
-.s-smith .ss-nav{padding:.95em 2em;border-bottom:1px solid rgba(255,255,255,.12);font-family:var(--font)}
-.s-smith .ss-logo{font:900 1.12em/1 var(--sf);letter-spacing:.07em;text-transform:uppercase}
-.s-smith .ss-logo small{display:block;margin-top:.32em;font:700 .46em/1 var(--font);letter-spacing:.42em;opacity:.55}
-.s-smith .ss-links{font-size:.84em;gap:1.3em}
-.s-smith .m-call{display:inline-flex;align-items:center;gap:.4em;padding:.6em .9em;border:1px solid var(--sa);color:var(--sa);font:700 .8em/1 var(--font);white-space:nowrap}
-.s-smith .m-copy{position:relative;z-index:2;flex:1;max-width:61%;padding:1.25em 2em .6em}
-.s-smith .m-eye{display:block;margin-bottom:.85em;font:700 .68em/1 var(--font);letter-spacing:.17em;text-transform:uppercase;color:var(--sa)}
-.s-smith h4{margin-bottom:.38em;font:900 2.6em/.92 var(--font-display);letter-spacing:-.015em;text-transform:uppercase}
-.s-smith h4 em{font-style:normal;color:var(--sa)}
-.s-smith p{max-width:44ch;margin-bottom:1.1em;font:400 .92em/1.45 var(--font)}
-.s-smith .m-ask{margin-bottom:.55em;font:700 .64em/1 var(--font);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
-.s-smith .m-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4em;max-width:29em;margin-bottom:.85em}
-.s-smith .m-tile{display:flex;align-items:center;justify-content:center;padding:.66em .3em;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.05);
-  font:700 .76em/1 var(--font);white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
-.s-smith .m-tile.on,.s-smith .m-tile.down{background:var(--sa);border-color:var(--sa);color:#160B04}
-.s-smith .m-acts{display:flex;align-items:center;gap:.5em}
-.s-smith .ss-btn{padding:.78em 1.15em;border-radius:0;font-size:.84em}
-.s-smith .m-ghost{display:inline-flex;align-items:center;gap:.45em;padding:.78em 1.05em;border:1px solid rgba(255,255,255,.3);font:700 .84em/1 var(--font);white-space:nowrap}
-.s-smith .m-risk{display:flex;gap:1.2em;margin-top:.85em;font:500 .7em/1 var(--font);opacity:.85}
-.s-smith .m-risk span::before{content:"✓ ";font-weight:800;color:var(--sa)}
-.s-smith .m-trust{position:relative;z-index:2;display:flex;justify-content:space-between;gap:1em;margin-top:auto;padding:1.25em 2.94em;border-top:1px solid rgba(255,255,255,.12);
-  background:rgba(14,13,12,.78);font:500 .68em/1 var(--font);color:rgba(244,239,234,.72);white-space:nowrap}
-.s-smith .m-trust b{margin-right:.35em;font-weight:800;color:var(--si)}
-.s-smith .m-trust i{font-style:normal;color:var(--sa)}
-.s-smith .m-sticky{display:none}
-.sc-phone .s-smith .m-photo{inset:0 0 auto 0;height:50%}
-.sc-phone .s-smith .m-photo::after{background:linear-gradient(180deg,rgba(14,13,12,.82) 0%,rgba(14,13,12,.05) 34%,rgba(14,13,12,.4) 68%,var(--sb) 100%)}
-.sc-phone .s-smith .m-top,.sc-phone .s-smith .m-trust{display:none}
-.sc-phone .s-smith .ss-nav{gap:.6em;padding:2.7em 1.1em .8em;border:0}
-.sc-phone .s-smith .ss-logo small{letter-spacing:.36em}
-.sc-phone .s-smith .m-call{justify-content:center;width:2.15em;height:2.15em;padding:0;border-radius:50%;font-size:.78em}
-.sc-phone .s-smith .m-copy{position:absolute;left:0;right:0;bottom:2.75em;max-width:none;padding:0 1.1em 1.05em}
-.sc-phone .s-smith .m-eye{margin-bottom:.75em;font-size:.56em}
-.sc-phone .s-smith h4{font-size:2.02em}
-.sc-phone .s-smith p{margin-bottom:.95em;font-size:.76em}
-.sc-phone .s-smith .m-ask{font-size:.54em}
-.sc-phone .s-smith .m-tiles{grid-template-columns:1fr 1fr;gap:.35em;margin-bottom:.6em}
-.sc-phone .s-smith .m-tile{padding:.9em .3em;font-size:.68em}
-.sc-phone .s-smith .m-acts{display:block}
-.sc-phone .s-smith .ss-btn{width:100%;padding:1.05em;font-size:.76em}
-.sc-phone .s-smith .m-ghost{display:none}
-.sc-phone .s-smith .m-risk{justify-content:center;margin-top:.8em;font-size:.56em}
-.sc-phone .s-smith .m-sticky{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:.4em;padding:.5em 1.1em .6em;background:#181614;border-top:1px solid rgba(255,255,255,.1)}
-.sc-phone .s-smith .m-sticky span{flex:1;display:flex;align-items:center;justify-content:center;gap:.45em;padding:.8em 0;border:1px solid rgba(255,255,255,.25);font:700 .66em/1 var(--font)}
-.sc-phone .s-smith .m-sticky span:first-child{background:var(--si);border-color:var(--si);color:var(--sb)}
 /* Café EisBar Mülheim · echte Kundenseite (eisbar-muelheim) für den Film nachgebaut: Saira Condensed, Creme, Schoko, Türkis wie die Schirme */
 @font-face{font-family:"Saira Condensed";font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/saira-condensed-800.woff2) format("woff2")}
 .s-eis{--sd:"Saira Condensed","Arial Narrow",var(--font-display);--tt:#00727F;--br:#7A5222;display:flex;flex-direction:column;font-family:var(--font);letter-spacing:0}
@@ -492,34 +402,6 @@ a{color:inherit}
 .sc-phone .s-eis .e-status .e-addr{margin-top:.69em;padding-top:.69em}
 .sc-phone .s-eis .e-sorten{display:block;padding:2em .89em 3em}
 
-/* Pension · airy: the landscape across the page, light type, a booking bar on the photograph's edge */
-.s-fjord .f-photo{position:absolute;inset:0 0 30% 0}
-.s-fjord .f-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 55%,rgba(0,0,0,.45))}
-.s-fjord .ss-nav{position:absolute;inset:0 0 auto 0;padding:1.4em 2em;color:#fff}
-.s-fjord .ss-logo{font-weight:500;letter-spacing:.38em;font-size:1em;text-transform:uppercase}
-.s-fjord .f-head{position:absolute;left:2em;bottom:calc(30% + 4.2em);z-index:2;color:#fff;max-width:58%}
-.s-fjord h4{font:300 3.1em/1.02 var(--sf);letter-spacing:-.03em}
-.s-fjord h4 b{font-weight:600}
-.s-fjord .f-book{position:absolute;left:2em;top:calc(70% - 2.1em);z-index:3;display:flex;align-items:center;gap:.4em;padding:.45em;border-radius:.9em;background:#fff;
-  box-shadow:0 1em 2.6em -.6em rgba(27,43,58,.35),0 0 0 1px rgba(27,43,58,.06)}
-.s-fjord .f-field{display:flex;flex-direction:column;gap:.15em;padding:.35em .9em;font-size:.95em;font-weight:600;white-space:nowrap;border-right:1px solid rgba(27,43,58,.1)}
-.s-fjord .f-field small{font-size:.75em;font-weight:500;opacity:.6;text-transform:uppercase;letter-spacing:.08em}
-.s-fjord .f-note{position:absolute;left:2em;bottom:1.5em;font-size:.95em;opacity:.7;display:flex;gap:1.2em}
-.sc-phone .s-fjord .f-photo{inset:0 0 46% 0}
-.sc-phone .s-fjord .ss-nav{padding:2.7em 1.1em .9em}
-.sc-phone .s-fjord .f-head{left:1.1em;right:1.1em;bottom:calc(46% + 2.8em);max-width:none}
-.sc-phone .s-fjord h4{font-size:2.15em}
-.sc-phone .s-fjord .f-book{left:1.1em;right:1.1em;top:calc(54% - 1.8em);flex-wrap:wrap}
-.sc-phone .s-fjord .f-field{flex:1;border:0;padding:.3em .5em}
-.sc-phone .s-fjord .f-book .ss-btn{width:100%}
-.sc-phone .s-fjord .f-thumbs{position:absolute;left:1.1em;right:1.1em;bottom:1.1em;display:grid;grid-template-columns:1fr 1fr;gap:.6em;height:24%}
-.sc-phone .s-fjord .f-thumbs .ss-pic{border-radius:.6em}
-
-/* Proof bar: real numbers inside the first viewport */
-.proof{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(2.6rem,5vh,4rem);padding:1.5rem 0 clamp(3rem,6vw,4.5rem);border-top:1px solid var(--sep)}
-.pf{padding-right:1rem}
-.pf strong{display:block;font:700 clamp(1.75rem,2.6vw,2.3rem)/1 var(--font-display);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin-bottom:.35rem}
-.pf span{font-size:.9375rem;color:var(--label-2)}
 .chip{
   display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:0 1.05rem 0 .9rem;border-radius:999px;
   font-size:.9375rem;font-weight:500;text-decoration:none;color:var(--label);margin-bottom:2rem;
@@ -527,15 +409,9 @@ a{color:inherit}
 .chip > *{position:relative;z-index:3}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 color-mix(in srgb,var(--green) 55%,transparent);animation:ping 2.2s var(--ease-out) infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.hero h1{font:700 clamp(2.9rem,4.9vw,4.6rem)/1.03 var(--font-display);letter-spacing:-.04em}
+.hero h1{font:700 clamp(2.6rem,4.5vw,4rem)/1.04 var(--font-display);letter-spacing:-.04em;text-wrap:balance}
 .accent{color:var(--accent)}
-.hero h1 .hl{white-space:nowrap}
-.hero h1 .hl{display:block}
-.hero h1 .hl.hl-2{white-space:normal}
 .ctas{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-.trust{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center;margin-top:1.6rem;font-size:.9375rem;color:var(--label-2)}
-.trust span{display:inline-flex;align-items:center;gap:.35rem}
-.trust .icon{color:var(--green);stroke-width:2.4}
 .js .enter{opacity:0;animation:enter 1.25s var(--ease-out) forwards;animation-delay:calc(var(--i,0) * 110ms + 150ms)}
 @keyframes enter{
   from{opacity:0;transform:translateY(.45em) scale(.985);filter:blur(16px)}
@@ -547,16 +423,6 @@ a{color:inherit}
   transition:opacity 1s var(--ease-out),transform 1.1s var(--ease-out),filter 1s var(--ease-out);
   transition-delay:calc(var(--d,0) * 90ms)}
 .js .reveal.in{opacity:1;transform:none;filter:none}
-
-/* ═══════ Problem ═══════ */
-.tried{max-width:760px;margin:clamp(3.5rem,6vw,5rem) auto 0;padding:clamp(1.6rem,3vw,2.2rem);border:1px solid var(--sep);border-radius:24px}
-.tried-h{font-weight:600;font-size:1.125rem;margin-bottom:1.1rem}
-.tried ul{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
-.tried li{display:flex;gap:.75rem;align-items:flex-start;color:var(--label-2)}
-.tried li b{color:var(--label);font-weight:600}
-.tried li .icon{width:1.25rem;height:1.25rem;margin-top:.15rem;color:#E5163A;stroke-width:2.4}
-.bridge{font:700 clamp(1.5rem,2.8vw,2.25rem)/1.2 var(--font-display);letter-spacing:-.03em;text-align:center;max-width:820px;margin:clamp(3.5rem,6vw,5rem) auto 0;text-wrap:balance}
-.bridge span{color:var(--label-3)}
 
 /* ═══════ Stats ═══════ */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);padding:clamp(2.5rem,5vw,4rem) 0}
@@ -639,107 +505,6 @@ a{color:inherit}
 .bubble{position:absolute;right:20px;top:4px;padding:.35rem .75rem;border-radius:999px;background:var(--green);color:#fff;font-size:.875rem;font-weight:700;opacity:0;transform:translateY(8px) scale(.9);transition:all .8s var(--spring) .7s}
 [data-theme="dark"] .bubble{color:#000}
 .in .bubble{opacity:1;transform:none}
-
-/* ═══════ Story ═══════ */
-.story-intro{padding-bottom:0}
-.story{height:460vh;position:relative}
-.story-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 1fr auto;padding:88px 0 28px}
-.story-head{text-align:center;padding:0 var(--gutter);min-height:96px}
-.story-head .eyebrow,.story-head h3{transition:opacity .3s var(--ease-out),transform .45s var(--ease-out),filter .3s}
-.story-head h3{font:700 clamp(1.7rem,3.4vw,2.6rem)/1.1 var(--font-display);letter-spacing:-.03em}
-.story-head.swap .eyebrow,.story-head.swap h3{opacity:0;transform:translateY(-8px);filter:blur(6px)}
-.story-stage{position:relative}
-.sp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;will-change:transform,opacity,filter}
-.js .sp{opacity:0}
-.js .sp:first-child{opacity:1}
-.sp-fit{flex:none;transform:scale(var(--fit,1))}
-.story-nav{justify-self:center;display:flex;gap:4px;padding:5px;border-radius:999px;margin-top:10px}
-.story-nav button{
-  position:relative;z-index:3;border:0;background:none;cursor:pointer;color:var(--label);font:600 .875rem/1 var(--font);letter-spacing:-.01em;
-  height:40px;padding:0 16px;border-radius:999px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:.6;transition:opacity .3s;
-}
-.story-nav button[aria-current]{opacity:1}
-.story-nav .track{width:44px;height:3px;border-radius:2px;background:var(--fill);overflow:hidden}
-.story-nav .track i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-
-/* Devices */
-.iphone{width:288px;border-radius:56px;padding:6px;background:linear-gradient(135deg,#6b6b70,#2c2c2e 12%,#1a1a1c 50%,#2c2c2e 88%,#6b6b70);
-  box-shadow:0 60px 100px -30px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.12)}
-.iphone-screen{background:#000;border-radius:50px;height:584px;padding:14px 12px 10px;overflow:hidden;position:relative;color:#fff;display:flex;flex-direction:column;letter-spacing:-.01em}
-.island{width:106px;height:31px;background:#000;border-radius:20px;margin:0 auto;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07)}
-.status{display:flex;justify-content:space-between;align-items:center;padding:0 16px;margin:-23px 0 14px;font-size:13px;font-weight:600}
-.status svg{display:inline-block;margin-left:4px}
-.chat-head{text-align:center;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08)}
-.avatar{width:44px;height:44px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;background:linear-gradient(180deg,#A5A5AB,#7A7A80);font-weight:600;font-size:18px}
-.chat-head b{font-size:12px;font-weight:500}
-.msgs{display:flex;flex-direction:column;gap:6px;padding:0 4px;flex:1}
-.msg-time{font-size:11px;color:rgba(255,255,255,.4);text-align:center;margin-bottom:2px}
-.imsg{max-width:206px;padding:8px 13px;font-size:15px;line-height:1.3;border-radius:19px;position:relative;letter-spacing:-.015em}
-.them{background:#262629;align-self:flex-start;border-bottom-left-radius:6px;transform-origin:bottom left}
-.me{background:#0A84FF;align-self:flex-end;border-bottom-right-radius:6px;transform-origin:bottom right}
-.typing{display:flex;gap:4px;padding:12px 14px;background:#262629;border-radius:19px;border-bottom-left-radius:6px;align-self:flex-start;transform-origin:bottom left}
-.typing span{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);animation:tdot 1.2s ease-in-out infinite}
-.typing span:nth-child(2){animation-delay:.16s}.typing span:nth-child(3){animation-delay:.32s}
-@keyframes tdot{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-4px);opacity:1}}
-.read{font-size:11px;color:rgba(255,255,255,.4);text-align:right;padding-right:4px}
-.home-ind{width:120px;height:5px;border-radius:3px;background:rgba(255,255,255,.7);margin:8px auto 0}
-.js .st{opacity:0}
-
-.mac-win{width:600px;border-radius:14px;overflow:hidden;background:#1E1E20;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 50px 100px -20px rgba(0,0,0,.55);color:#D4D4D4}
-.mac-title{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#2A2A2D;border-bottom:1px solid rgba(0,0,0,.4)}
-.mac-title i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
-.mac-title i:nth-child(2){background:#FEBC2E}.mac-title i:nth-child(3){background:#28C840}
-.mac-title span{flex:1;text-align:center;font-size:12.5px;color:rgba(255,255,255,.5);margin-right:52px}
-.code{display:flex;font:13px/1.95 var(--mono);letter-spacing:0}
-.gutter{padding:16px 10px 16px 16px;color:#5A5A5E;text-align:right;background:#1A1A1C;user-select:none}
-.lines{padding:16px 20px;flex:1;white-space:nowrap}
-.k{color:#FF7AB2}.t{color:#6BDFFF}.s{color:#FC6A5D}.c{color:#7F8C98}.a{color:#D0A8FF}
-.build{display:flex;align-items:center;gap:12px;padding:12px 18px;background:#232326;border-top:1px solid rgba(0,0,0,.4);font:600 11px/1 var(--font);letter-spacing:.06em;color:rgba(255,255,255,.5)}
-.build .bar{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}
-.build .bar i{display:block;height:100%;width:100%;transform-origin:left;transform:scaleX(0);background:#40DCF5;border-radius:2px}
-.build b{min-width:36px;text-align:right;color:#40DCF5;font-variant-numeric:tabular-nums}
-
-.launch{display:flex;align-items:flex-end;gap:44px;position:relative;padding-top:54px}
-.live{position:absolute;top:0;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:.5rem;height:34px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--green) 14%,var(--bg));color:var(--label);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 0 0 1px color-mix(in srgb,var(--green) 35%,transparent)}
-.macbook .lid{width:440px;padding:12px 12px 0;border-radius:18px 18px 0 0;background:#1B1B1D;box-shadow:inset 0 0 0 1px #3a3a3d}
-.macbook .scr{height:270px;border-radius:6px 6px 0 0;overflow:hidden;position:relative;background:#fff}
-.macbook .deck{width:500px;height:14px;margin-left:-30px;border-radius:0 0 14px 14px;background:linear-gradient(#cfd0d4,#a3a4a8 60%,#7b7c80);position:relative}
-.macbook .deck::before{content:"";position:absolute;left:50%;top:0;width:80px;height:6px;transform:translateX(-50%);border-radius:0 0 8px 8px;background:#9a9b9f}
-.site{color:#1D1D1F;font-family:var(--font);height:100%;background:radial-gradient(120% 70% at 20% 0%,rgba(64,220,245,.25),transparent 60%),radial-gradient(90% 60% at 100% 0%,rgba(123,63,242,.18),transparent 60%),#fff}
-.site-nav{display:flex;justify-content:space-between;align-items:center;margin:10px 12px 0;height:24px;border-radius:12px;padding:0 6px 0 8px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(0,0,0,.06);font-size:8px;font-weight:700}
-.site-nav span{background:#00718F;color:#fff;border-radius:8px;padding:3px 7px;font-size:7px}
-.site-hero{text-align:center;padding:30px 20px 0}
-.site-hero h4{font:700 25px/1.04 var(--font-display);letter-spacing:-.04em}
-.site-hero h4 em{font-style:normal;background:linear-gradient(100deg,#0087A8,#2F5BFF,#7B3FF2);-webkit-background-clip:text;background-clip:text;color:transparent}
-.site-hero p{width:62%;height:6px;border-radius:3px;background:rgba(0,0,0,.08);margin:12px auto 0;box-shadow:0 11px 0 rgba(0,0,0,.06)}
-.site-hero b{display:inline-block;margin-top:24px;padding:7px 14px;border-radius:999px;background:#00718F;color:#fff;font-size:8px}
-.site-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:20px 20px 0}
-.site-cards i{height:46px;border-radius:9px;background:#F5F5F7}
-.iphone.sm{width:156px;border-radius:36px;padding:4px}
-.iphone.sm .iphone-screen{height:322px;border-radius:32px;padding:8px;background:#fff}
-.iphone.sm .island{width:52px;height:16px;margin-bottom:2px}
-.iphone.sm .site-hero{padding:22px 8px 0}
-.iphone.sm .site-hero h4{font-size:17px}
-.iphone.sm .site-nav{margin:6px 2px 0}
-.iphone.sm .site-cards{grid-template-columns:1fr 1fr;padding:16px 6px 0}
-.iphone.sm .site-cards i{height:38px}
-.iphone.sm .home-ind{background:rgba(0,0,0,.6);width:56px;height:4px;position:absolute;bottom:7px;left:50%;margin-left:-28px}
-
-.widgets{width:680px}
-.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.widget{background:var(--card-alt);border-radius:26px;padding:18px 20px;box-shadow:var(--shadow-card)}
-.widget .wh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:16px}
-.widget .wh i{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:15px;font-style:normal}
-.widget .num{font:700 34px/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.widget .cap{font-size:13px;color:var(--label-2);margin-top:4px}
-.widget .meter{height:5px;border-radius:3px;background:var(--fill);margin-top:16px;overflow:hidden}
-.widget .meter i{display:block;height:100%;transform-origin:left;transform:scaleX(0);border-radius:3px}
-.chart{margin-top:16px;padding:18px 20px 14px}
-.chart .cap{margin:0 0 14px;font-weight:600;color:var(--label);font-size:14px}
-.cbars{display:flex;align-items:flex-end;gap:10px;height:72px}
-.cbars i{flex:1;height:100%;border-radius:7px 7px 3px 3px;background:var(--accent);transform-origin:bottom;transform:scaleY(.04)}
-.cmonths{display:flex;gap:10px;margin-top:6px}
-.cmonths span{flex:1;text-align:center;font-size:12px;color:var(--label-2)}
 
 /* ═══════ Process ═══════ */
 .flow-wrap{position:relative;margin-top:clamp(48px,7vw,96px)}
@@ -857,7 +622,9 @@ a{color:inherit}
 .about-lead{font:600 clamp(1.6rem,3.2vw,2.5rem)/1.22 var(--font-display);letter-spacing:-.03em;margin:1.8rem 0 2.2rem;text-wrap:pretty}
 .js .about-lead .w{opacity:.18;transition:opacity .35s}
 .js .about-lead .w.on{opacity:1}
-.about-body{display:grid;grid-template-columns:1fr 1fr;gap:28px;color:var(--label-2);font-size:1.0625rem}
+.about-body{max-width:60ch;color:var(--label-2);font-size:1.0625rem}
+.about-more{display:flex;align-items:center;gap:.15rem;width:fit-content;min-height:44px;margin-top:1.6rem;font-weight:600;color:var(--accent);text-decoration:none}
+.about-more:hover{text-decoration:underline}
 .sign{display:flex;align-items:center;gap:1rem;margin-top:2.6rem}
 .sign .avatar-k{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem;background:linear-gradient(145deg,#40DCF5,#2F5BFF 60%,#7B3FF2);box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
 .sign b{display:block;font-size:1.125rem;letter-spacing:-.02em}
@@ -887,10 +654,9 @@ a{color:inherit}
 footer{background:var(--bg-alt);border-top:1px solid var(--sep);font-size:.8125rem;color:var(--label-2)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
 footer nav{display:flex;gap:1.6rem}
+footer .theme-seg button{width:44px;height:38px}
 footer a{text-decoration:none;color:var(--label-2);transition:color .2s}
 footer a:hover{color:var(--label)}
-footer .wrap.credits{display:block;padding-top:0;font-size:.75rem;line-height:1.5;color:var(--label-3);padding-bottom:22px;margin-top:-6px}
-footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
 
 /* ═══════ apple.com/apps patterns ═══════ */
 /* Duo-tone headline: bold statement + grey continuation, left aligned */
@@ -965,10 +731,6 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 .router h3{font:700 clamp(1.5rem,2.4vw,1.875rem)/1.15 var(--font-display);letter-spacing:-.03em;margin-bottom:.7rem;text-wrap:balance}
 .router p{color:var(--label-2);max-width:340px;margin:0 auto}
 
-/* CTA chiclet */
-.cta-mark{width:96px;height:96px;border-radius:26px;margin:0 auto 1.6rem;display:grid;place-items:center;color:#fff;font:800 2.8rem/1 var(--font-display);letter-spacing:-.05em;
-  background:linear-gradient(145deg,#40DCF5,#2F5BFF 60%,#7B3FF2);box-shadow:inset 0 1px 2px rgba(255,255,255,.5),0 18px 40px rgba(47,91,255,.35)}
-
 /* ═══════ Responsive ═══════ */
 @media (max-width:1000px){
   .bento .svc.wide,.bento .svc.narrow{grid-column:span 3}
@@ -978,12 +740,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   .tabbar{display:grid}
   .edge-bottom{display:block}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
-  .story-nav{margin-bottom:calc(84px + env(safe-area-inset-bottom))}
 }
 @media (max-width:900px){
-  .story-nav button{padding:0 10px}
-  .story-nav button > span:first-child{display:none}
-  .story-nav .track{width:36px}
   .flow{gap:28px}
   .fstep{grid-template-columns:48px 1fr;column-gap:16px;align-items:start}
   .fnode{grid-column:1;width:48px;height:48px;font-size:.9375rem;margin-top:18px}
@@ -993,17 +751,12 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   .fviz{height:116px}
 }
 @media (max-width:900px){
-  .hero-inner{grid-template-columns:1fr;align-items:start}
-  .hero{padding-top:120px}
-  .showcase{max-width:620px;padding-right:22px}
-  .proof{grid-template-columns:1fr 1fr;row-gap:1.4rem}
+  .hero-inner{grid-template-columns:minmax(0,1fr);align-items:start}
+  .hero{display:block;min-height:0;padding:112px 0 calc(64px + env(safe-area-inset-bottom))}
   .routers{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  /* on a phone the sample is shown as what it is: a phone */
-  .showcase{--ph:min(250px,68vw);padding:0;display:flex;flex-direction:column;align-items:center}
-  .sc-pick{justify-content:center;text-align:center}
-  .sc-browser{display:none}
+  .hero-cta .btn{width:100%;padding:0 .9rem;font-size:clamp(.95rem,4.5vw,1.0625rem)}
   .sc-phone{position:relative;margin:0 auto}
   .sc-phone-screen::before{top:9px;height:16px}
 }
@@ -1012,7 +765,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   .feat{height:560px}
   .feat-viz{left:6%;right:6%;height:36%}
   .app-card{min-height:500px}
-  .grid3,.grid2,.about-body{grid-template-columns:1fr}
+  .grid3,.grid2{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr}
   .bento .svc.wide,.bento .svc.narrow{grid-column:auto}
   .svc{min-height:400px}
@@ -1020,50 +773,40 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   .stat:nth-child(3)::before{display:none}
   .topbar-inner{height:54px}
   .scrolled .topbar-inner{max-width:100%}
-  .brand-name{display:none}
   .btn{min-height:50px}
   .btn-sm{min-height:44px;padding:0 .95rem}
-  .theme-seg button{width:32px;height:36px}
   .topbar-inner{padding-left:6px}
-  .hero{padding-top:120px}
-  .wgrid{grid-template-columns:1fr 1fr}
-  .widgets{width:360px}
-  .widget.w3{grid-column:span 2}
   .faq summary{padding:1rem 1.2rem}
   .faq .ans p{padding:0 1.2rem 1.2rem}
 }
 @media (max-width:359px){.top-right .btn{display:none}}
 
-/* ═══════ Intro: der Film (programmierte Handy-Szene vor dem Hero) ═══════ */
+/* ═══════ Der Film in der Hero (programmierte Handy-Szene) ═══════ */
 .fm{--fp-bg:#FFFFFF;--fp-ink:#1D1D1F;--fp-sub:#6E6E73;--fp-fill:#EEEEF0;--fp-line:rgba(0,0,0,.08);--fp-card:#FFFFFF;--fp-map:#EDF0EA;--fp-road:#FFFFFF;--fp-bar:rgba(246,246,248,.96);
   --kb-bg:#D1D4DA;--kb-key:#FFFFFF;--kb-fn:#ACB1BA;--kb-sh:#898A8E;--ry:-13deg;--rx:5deg;--rz:1.2deg;
-  position:relative;min-height:100svh;display:flex;align-items:center;padding:108px 0 76px;overflow:hidden}
+  position:relative;width:calc(var(--pw) * 2.28)}
 [data-theme="dark"] .fm{--fp-bg:#000000;--fp-ink:#F5F5F7;--fp-sub:#98989D;--fp-fill:#1C1C1E;--fp-line:rgba(255,255,255,.1);--fp-card:#111113;--fp-map:#191C1A;--fp-road:#2A2C2E;--fp-bar:rgba(22,22,24,.96);
   --kb-bg:#2B2B2D;--kb-key:#69696C;--kb-fn:#46464A;--kb-sh:#111111}
-.fm-inner{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2.4rem clamp(2rem,6vw,6.5rem);align-items:center}
 .fm-caps{display:grid}
-.fm-c{grid-area:1/1;align-self:center;font:700 clamp(2.1rem,4.1vw,3.5rem)/1.07 var(--font-display);letter-spacing:-.038em;text-wrap:balance;
-  opacity:0;transform:translateY(18px);filter:blur(8px);transition:opacity .7s var(--ease-out),transform .8s var(--ease-out),filter .7s var(--ease-out)}
-.fm-c small{display:block;font:600 1.0625rem/1.3 var(--font);letter-spacing:-.01em;color:var(--accent);margin-bottom:.9rem}
-.fm-c span{color:var(--label-3)}
-.fm[data-ch="0"] .fm-c[data-c="0"],.fm[data-ch="1"] .fm-c[data-c="1"],.fm[data-ch="2"] .fm-c[data-c="2"]{opacity:1;transform:none;filter:none}
-.fm-ctrl{display:flex;align-items:center;gap:.9rem;margin-top:clamp(1.8rem,4vh,2.8rem);max-width:400px}
+.fm-c{grid-area:1/1;font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.012em;
+  opacity:0;transform:translateY(6px);transition:opacity .4s var(--ease-out),transform .5s var(--ease-out)}
+.fm[data-ch="0"] .fm-c[data-c="0"],.fm[data-ch="1"] .fm-c[data-c="1"],.fm[data-ch="2"] .fm-c[data-c="2"]{opacity:1;transform:none}
+.fm-ctrl{position:relative;z-index:2;display:flex;align-items:center;gap:.9rem;width:min(300px,100%);margin:1.5rem auto 0}
+.fm-line{flex:1;display:grid;gap:.45rem}
 .fm-play{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:0;background:var(--fill);color:var(--label);cursor:pointer;font-size:1rem;transition:background .25s}
 .fm-play:hover{background:var(--lens)}
 .fm-play .i-play,.fm.paused .fm-play .i-pause{display:none}
 .fm.paused .fm-play .i-play{display:block}
-.fm-segs{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fm-segs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .fm-segs i{position:relative;height:4px;border-radius:2px;background:var(--fill);overflow:hidden}
 .fm-segs b{position:absolute;inset:0;background:var(--label-2);transform-origin:left;transform:scaleX(0)}
-.fm-next{position:absolute;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:.875rem;font-weight:500;color:var(--label-3);text-decoration:none}
-.fm-next .icon{font-size:1.25rem;animation:nudge 1.8s var(--ease-out) infinite}
-
 /* das Handy */
-.fm{--pw:min(clamp(250px,23vw,300px),calc((100svh - 200px) * .455))}
-.fp{position:relative;width:var(--pw);perspective:1800px;text-align:left}
+/* Bühne = Handy + Laptop: das Handy startet in der Mitte und rückt nach links, sobald der Laptop dazukommt */
+.fm{--pw:min(clamp(205px,19.4vw,262px),calc((100svh - 240px) * .455))}
+.fp{position:relative;width:var(--pw);margin:0 auto;perspective:1800px;text-align:left}
 /* der Laptop: erscheint mit der Suche rechts hinter dem Handy, gleiche Haltung, gleiche Machart */
 .fp{transition:transform 1s var(--ease-ios)}
-.fm.lap .fp{transform:translateX(calc(var(--pw) * -1.12))}
+.fm.lap .fp{transform:translateX(calc(var(--pw) * -.64))}
 .fl{--u:calc(var(--pw) * .01);--sheen:.55;--soft:.5;--rim:.85;--hi:#FBFBFC;--al1:#D9DADD;--al2:#C3C5C9;--al3:#9A9CA1;--al4:#66686D;--key:#1F1F22;
   position:absolute;z-index:0;perspective:1350px;top:calc(var(--pw) * .36);left:calc(var(--pw) * .92);width:calc(var(--pw) * 1.36);pointer-events:none;
   opacity:0;transform:translateX(-30%) scale(.9);filter:blur(8px);
@@ -1175,10 +918,6 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 /* Kopfhörerbuchse in der rechten Seite */
 .fl-jack{right:0;top:13%;width:calc(var(--u) * 1.15);height:calc(var(--u) * 1.15);border-radius:50%;transform-origin:100% 50%;
   transform:translateZ(calc(var(--u) * -.78)) rotateY(-90deg) translateZ(-.6px);background:radial-gradient(circle,#030303 42%,#3C3C3F 50%,rgba(0,0,0,.25) 62%,transparent 66%)}
-@media (min-width:901px){
-  /* captions 1 and 2 narrow so the laptop has room beside them */
-  .fm-c[data-c="1"],.fm-c[data-c="2"]{margin-right:max(0px,calc(var(--pw) * 1.12 + 1.5rem - clamp(2rem,6vw,6.5rem)))}
-}
 /* Handy: Titanrahmen, schwarzes Glas, echte Tiefe (Silber hell, Schwarz dunkel) */
 .fm{--ti-a:#F7F7F9;--ti-b:#C9CBD0;--ti-c:#94969B;--ti-d:#E4E5E8;--ti-e:#AEB0B5;--ti-s1:#E9EAED;--ti-s2:#BFC1C6;--ti-s3:#9A9CA1;
   --sf-bar:rgba(246,246,246,.86);--sf-pill:#FFFFFF;--sf-psh:0 .05em .4em rgba(0,0,0,.13),0 0 0 .5px rgba(0,0,0,.05);--sf-blue:#007AFF;--sf-off:#BDBDC2}
@@ -1367,22 +1106,16 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 .fp-touch.on{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .fm{min-height:0;padding:100px 0 calc(110px + env(safe-area-inset-bottom))}
-  .fm-inner{grid-template-columns:1fr;justify-items:center;text-align:center;gap:2rem}
-  .fm-copy{width:100%;max-width:560px}
-  .fm-c{font-size:clamp(1.7rem,6.6vw,2.5rem)}
-  .fm-c small{font-size:.9375rem;margin-bottom:.6rem}
-  .fm-ctrl{margin:1.4rem auto 0;width:100%;max-width:320px}
+  .fm{width:100%}
   .fm{--ry:-7deg;--rx:3deg;--rz:.6deg}
   .fm{--pw:max(220px,min(260px,64vw,calc((100svh - 300px) * .46)))}
   .fl{left:calc(var(--pw) * .86);width:calc(var(--pw) * 1.2)}
   .fm.lap .fp{transform:translateX(calc(var(--pw) * -.36)) scale(.76)}
-  .fm-next{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .fp-tilt{animation:none}
   .fp-caret{animation:none}
-  .fm-c{transform:none;filter:none}
+  .fm-c{transform:none}
 }
 
 /* der Hero spielt seinen Auftritt erst, wenn man ihn erreicht */
@@ -1416,16 +1149,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 .f-web,.f-ui,.f-brand,.f-mkt{--fbg:#1D1D1F}
 .f-mkt .bars i{background:#F5F5F7}
 .ac-cyan,.ac-violet,.ac-orange,.ac-green,[data-theme="dark"] .ac-cyan,[data-theme="dark"] .ac-violet,[data-theme="dark"] .ac-orange,[data-theme="dark"] .ac-green{--abg:var(--card)}
-/* Mockups in der Story: keine Markenfarben */
-.site{background:#FFFFFF}
-.site-hero h4 em{background:none;color:#0071E3}
-.widget .wh i{background:var(--fill)!important;color:var(--label)!important}
-.widget .meter i{background:var(--accent)!important}
-.tried li .icon{color:var(--label-3)}
 
-/* ═══════ Sales-Bausteine: Zielgruppe, Kosten-Rechner, Leistungs-Stack, Website-Check ═══════ */
-.callout{display:inline-flex;align-items:center;gap:.5rem;font-size:.9375rem;font-weight:600;color:var(--label-2);margin-bottom:1rem;letter-spacing:-.01em}
-.callout b{color:var(--accent);font-weight:600}
+/* ═══════ Sales-Bausteine: Zielgruppe, Kosten-Rechner, Leistungs-Stack ═══════ */
 .calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:0;max-width:980px;margin:0 auto}
 .calc-in{padding:clamp(1.5rem,3vw,2.4rem);display:grid;gap:1.6rem}
 .calc-row label{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;font-weight:600;font-size:1rem;letter-spacing:-.012em;margin-bottom:.55rem}
@@ -1435,34 +1160,31 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 .calc-out{background:var(--label);color:var(--bg);padding:clamp(1.5rem,3vw,2.4rem);display:flex;flex-direction:column;justify-content:center;gap:.4rem}
 .calc-out .lbl{font-size:.9375rem;opacity:.7}
 .calc-out .big{font:700 clamp(2.6rem,5.5vw,3.75rem)/1 var(--font-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.calc-out .split{display:grid;gap:.35rem;margin:1rem 0 1.4rem;padding-top:1rem;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);font-size:.9375rem;opacity:.85}
-.calc-out .split span{display:flex;justify-content:space-between;gap:1rem;font-variant-numeric:tabular-nums}
-.calc-out .btn{align-self:flex-start}
+.calc-out p{margin-top:.9rem;padding-top:1rem;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent);font-size:1rem}
 .calc-note{max-width:980px;margin:1rem auto 0;color:var(--label-3);font-size:.875rem;text-align:center}
-.stack{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2vw,1.5rem);max-width:980px;margin:0 auto}
-.stack .card{padding:clamp(1.5rem,3vw,2.2rem)}
-.stack h3{font:700 clamp(1.25rem,2vw,1.5rem)/1.2 var(--font-display);letter-spacing:-.026em;margin-bottom:1.1rem}
-.stack ul{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
-.stack li{display:flex;gap:.7rem;align-items:flex-start;color:var(--label-2)}
-.stack li b{color:var(--label);font-weight:600}
-.stack li .icon{width:1.2rem;height:1.2rem;flex:none;margin-top:.2rem;color:var(--green);stroke-width:2.4}
-.effort{display:grid;grid-template-columns:auto 1fr;gap:.9rem 1.2rem;align-items:baseline}
-.effort dt{font:700 1.125rem/1.2 var(--font-display);letter-spacing:-.02em;white-space:nowrap}
-.effort dd{margin:0;color:var(--label-2)}
-.effort .you{color:var(--label-3)}
-.stack-foot{text-align:center;margin-top:clamp(2rem,4vw,3rem)}
-.stack-foot p{color:var(--label-2);margin-bottom:1.1rem}
-.check-offer{max-width:720px;margin:clamp(2rem,4vw,2.8rem) auto 0;padding:clamp(1.3rem,2.6vw,1.8rem);border-radius:var(--r-lg);background:var(--card);box-shadow:var(--shadow-card);text-align:left;display:grid;gap:.5rem}
-.check-offer b{font:700 1.25rem/1.2 var(--font-display);letter-spacing:-.024em}
-.check-offer p{color:var(--label-2);margin:0}
-.cta .check-offer{background:var(--bg-alt)}
 @media (max-width:760px){
-  .calc,.stack{grid-template-columns:minmax(0,1fr)}
+  .calc{grid-template-columns:minmax(0,1fr)}
   .calc-row label{flex-wrap:wrap}
-  .effort{grid-template-columns:1fr;gap:.2rem}
-  .effort dd{margin-bottom:.7rem}
+}
+/* ═══════ Ablauf ═══════ */
+.steps{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.8rem,4vw,3.5rem)}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;margin-bottom:.8rem;font:700 clamp(2.5rem,4vw,3.25rem)/1 var(--font-display);letter-spacing:-.04em;color:var(--accent)}
+.steps h3{font:700 1.375rem/1.2 var(--font-display);letter-spacing:-.026em;margin-bottom:.45rem;text-wrap:balance}
+.steps p{color:var(--label-2);max-width:38ch}
+@media (max-width:900px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .steps li{display:grid;grid-template-columns:2.6rem minmax(0,1fr)}
+  .steps li::before{grid-row:1/3;margin:0}
 }
 /* ═══════ Preise ═══════ */
+.promise{margin-top:clamp(2.6rem,5vw,4rem);margin-bottom:clamp(2.6rem,5vw,4rem)}
+.promise h3{font:700 clamp(1.6rem,2.6vw,2.125rem)/1.15 var(--font-display);letter-spacing:-.03em;margin-bottom:1.5rem}
+.promise ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem clamp(1.5rem,3vw,2.5rem)}
+.promise li{display:flex;gap:.8rem;align-items:flex-start}
+.promise li .icon{font-size:1.5rem;color:var(--accent)}
+.promise b{font-weight:600;font-size:1.0625rem}
+.promise p{color:var(--label-2);margin-top:.2rem}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:var(--r-lg);padding:clamp(1.5rem,2.4vw,2rem);box-shadow:var(--shadow-card)}
 .plan.best{box-shadow:0 0 0 2px var(--accent),var(--shadow-card)}
@@ -1493,7 +1215,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 @media (max-width:980px){
   .plans{grid-template-columns:minmax(0,1fr);max-width:620px;margin:0 auto}
   .plan-for,.plan-rent{min-height:0}
-  .extras,.plan-note{max-width:620px;margin-left:auto;margin-right:auto}
+  .promise ul{grid-template-columns:minmax(0,1fr)}
+  .extras,.plan-note,.promise{max-width:620px;margin-left:auto;margin-right:auto}
   .extras{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:480px){.extras dl > div{display:block}.extras dd{text-align:left;margin-top:.15rem;white-space:normal}}
@@ -1543,24 +1266,19 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 <!-- ═══════ Top bar (Liquid Glass) ═══════ -->
 <header class="topbar">
   <div class="topbar-inner glass" data-refract>
-    <a class="brand" href="#suche" aria-label="KSKN Studio, zum Seitenanfang">
+    <a class="brand" href="#home" aria-label="KSKN Studio, zum Seitenanfang">
       <span class="brand-mark" aria-hidden="true">K</span>
       <span class="brand-name">KSKN Studio</span>
     </a>
     <nav class="toplinks" aria-label="Hauptnavigation">
       <span class="lens" aria-hidden="true"></span>
-      <a href="#about" data-key="about">Über mich</a>
       <a href="#preise" data-key="preise">Preise</a>
+      <a href="#about" data-key="about">Über mich</a>
       <a href="#faq" data-key="faq">FAQ</a>
+      <a href="arbeiten.html" data-key="arbeiten">Arbeiten</a>
     </nav>
     <div class="top-right">
-      <div class="theme-seg" role="radiogroup" aria-label="Darstellung">
-        <span class="lens" aria-hidden="true"></span>
-        <button type="button" role="radio" data-opt="auto" aria-checked="false" aria-label="Automatisch (wie Gerät)" title="Automatisch (wie Gerät)"><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg></button>
-        <button type="button" role="radio" data-opt="light" aria-checked="false" aria-label="Hell" title="Hell"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
-        <button type="button" role="radio" data-opt="dark" aria-checked="false" aria-label="Dunkel" title="Dunkel"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-      </div>
-      <a href="#kontakt" class="btn btn-primary btn-sm">Projekt starten</a>
+      <a href="#kontakt" class="btn btn-primary btn-sm">Website anfragen</a>
     </div>
   </div>
 </header>
@@ -1569,31 +1287,28 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 <nav class="tabbar glass" data-refract aria-label="Bereiche">
   <span class="lens" aria-hidden="true"></span>
   <a href="#home" data-key="home"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><span>Start</span></a>
-  <a href="#about" data-key="about"><svg class="icon" aria-hidden="true"><use href="#i-person"/></svg><span>Über mich</span></a>
   <a href="#preise" data-key="preise"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>Preise</span></a>
+  <a href="arbeiten.html" data-key="arbeiten"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Arbeiten</span></a>
   <a href="#kontakt" data-key="kontakt"><svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg><span>Kontakt</span></a>
 </nav>
 
 <main>
 
-<!-- ═══════ Intro: der Film ═══════ -->
-<!-- Programmierte Handy-Szene: Suchen aus mehreren Branchen, die Trefferseite, dann öffnet sich eine Website.
-     Das Script spielt sie wie ein Video ab (data-ch = Kapitel, data-view = Bildschirm im Handy). -->
-<section class="fm" id="suche" data-tab="home" data-ch="0" data-view="home" aria-labelledby="fmTitle">
-  <div class="fm-inner">
-    <div class="fm-copy">
-      <h2 class="sr-only" id="fmTitle">Warum heute jeder Betrieb eine Website braucht</h2>
-      <div class="fm-caps">
-        <p class="fm-c" data-c="0"><small>So fängt es heute an</small>Bevor jemand anruft, vorbeikommt oder bucht, <span>sucht er online.</span></p>
-        <p class="fm-c" data-c="1"><small>Ein Blick auf die Treffer</small>In wenigen Sekunden <span>entscheidet er, wem er vertraut.</span></p>
-        <p class="fm-c" data-c="2"><small>Darum braucht jeder Betrieb eine Website</small>Sie ist dein erster Eindruck. <span>Ich sorge dafür, dass er sitzt.</span></p>
+<!-- ═══════ Hero ═══════ -->
+<section class="hero" id="home" data-tab="home">
+  <div class="hero-inner">
+    <div class="hero-main">
+      <h1 class="enter" style="--i:0">Wer dich online nicht findet, <span class="accent">geht woanders hin.</span></h1>
+      <p class="hero-fact enter" style="--i:2"><b>6 von 10</b> Deutschen suchen jeden Monat online nach Anbietern aus ihrer Region. <a href="https://www.greven.de/presse/ki-generierte-social-media-beitraege/" target="_blank" rel="noopener">Quelle: Greven Medien, 2026</a></p>
+      <div class="hero-cta enter" style="--i:3">
+        <a href="#kontakt" class="btn btn-primary btn-lg"><span>Website anfragen</span><svg class="icon icon-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="fm-ctrl">
-        <button type="button" class="fm-play" aria-label="Animation pausieren"><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
-        <div class="fm-segs" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
-      </div>
+      <p class="reassure enter" style="--i:4"><b>Website ab 490&nbsp;€, in 7 bis 14 Tagen online.</b> <span>Du zahlst erst nach Freigabe.</span></p>
     </div>
 
+    <!-- Der Film: programmierte Handy-Szene. Suchen aus mehreren Branchen, die Trefferseite, dann öffnet sich eine Website.
+         Das Script spielt sie wie ein Video ab (data-ch = Kapitel, data-view = Bildschirm im Handy). -->
+    <div class="fm enter" id="suche" style="--i:2" data-ch="0" data-view="home" role="group" aria-label="Film: Ein Kunde sucht am Handy ein Eiscafé in der Nähe, vergleicht die Treffer und öffnet die Website vom Café EisBar.">
     <div class="fp" aria-hidden="true">
       <div class="fl"><div class="fl-3d"><div class="fl-lidx"><b style="--k:1"></b><b style="--k:2"></b><b style="--k:3"></b><b style="--k:4"></b><b style="--k:5"></b></div><div class="fl-lid"><div class="fl-screen"><div class="fl-menu"><span><b>Browser</b><span>Ablage</span><span>Bearbeiten</span><span>Darstellung</span><span>Verlauf</span><span>Lesezeichen</span><span>Fenster</span><span>Hilfe</span></span><span class="fl-mr"><svg viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3"/><rect x="3" y="3" width="13" height="6" rx="1.4" fill="currentColor" stroke="none"/><path d="M24.2 4.5v3"/></svg><svg viewBox="0 0 16 12"><path d="M1.5 4.3a9.4 9.4 0 0 1 13 0M3.9 6.8a6 6 0 0 1 8.2 0M6.3 9.2a2.5 2.5 0 0 1 3.4 0"/></svg><svg viewBox="0 0 12 12"><circle cx="5" cy="5" r="3.8"/><path d="m8 8 3 3"/></svg><svg viewBox="0 0 16 12"><rect x="1" y="1" width="14" height="4.4" rx="2.2"/><rect x="1" y="6.6" width="14" height="4.4" rx="2.2"/><circle cx="11.5" cy="3.2" r="1.1" fill="currentColor"/><circle cx="4.5" cy="8.8" r="1.1" fill="currentColor"/></svg><span>Do. 11. Dez.&nbsp;&nbsp;10:14</span></span></div><i class="fl-notch"></i><div class="fl-win"><div class="fl-chrome"><span class="fl-dots"><i></i><i></i><i></i></span><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M9.5 4.5v15"/></svg><span class="fl-nav"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></span><span class="fl-addr"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 9.5h8M8 14.5h5"/></svg><span class="fl-url">suche.de</span><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.05-4.95"/><path d="M17.5 3.2v4.3h-4.3"/></svg></span><span class="fl-tr"><svg viewBox="0 0 24 24"><path d="M12 14.5V3M8.5 6.4 12 3l3.5 3.4"/><path d="M8.6 9.5H7.2a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2v-7.5a2 2 0 0 0-2-2h-1.4"/></svg><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="12.5" height="12.5" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/></svg></span></div><div class="fl-view"><div class="fl-serp"><div class="fl-top"><span class="fl-logo">Suche</span><span class="fl-q"><svg class="icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>eiscafé in der nähe</span></div><div class="fp-tabs"><span class="on">Alle</span><span>Karte</span><span>Bilder</span><span>News</span><span>Videos</span></div><div class="fl-cols"><div><div class="fl-r"><div class="fp-src"><i class="fp-fav" style="--c:#B48246">E</i><span><b>Café EisBar</b><small>eisbar-muelheim.de</small></span></div><span class="fl-title">Café EisBar – Eiscafé an der Ruhrpromenade in Mülheim</span><p>Italienisches Eis aus eigener Herstellung: 34 Sorten, Eisbecher, Waffeln und Kaffee. Täglich 9–21 Uhr in der Saison.</p></div><div class="fl-r"><div class="fp-src"><i class="fp-fav" style="--c:#2E8B7A">G</i><span><b>Gelato-Magazin</b><small>gelato-magazin.de › ratgeber</small></span></div><span class="fl-title">Woran erkennt man gutes Eis?</span><p>Farbe, Konsistenz und Zutaten: worauf du in der Eisdiele achten kannst.</p></div><div class="fl-r"><div class="fp-src"><i class="fp-fav" style="--c:#6B7280">L</i><span><b>Gelateria Luna</b><small>gelateria-luna.de</small></span></div><span class="fl-title">Eis, Kaffee und Kuchen</span><p>Hausgemachtes Eis und Kuchen, täglich geöffnet.</p></div></div><div class="fl-side"><div class="fl-map"><svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice"><rect class="park" x="180" y="-10" width="80" height="60" rx="12"/><path class="water" stroke-width="16" d="M-10 128C70 104 150 124 210 104S280 80 310 84"/><g class="roads" stroke-width="10"><path d="M-10 98C70 86 150 116 310 78"/><path d="M98-10 112 170"/><path d="M216-10C204 58 232 110 226 170"/></g></svg><i class="fp-pin big" style="--x:38%;--y:52%"></i><i class="fp-pin" style="--x:72%;--y:34%"></i><i class="fp-pin" style="--x:64%;--y:80%"></i></div><div class="fl-place"><b>Café EisBar</b><span>4,4 <i>★★★★<s class="st-p" style="--f:40%">★</s></i> (164) · Eiscafé</span><span>Geöffnet · Schließt um 21 Uhr</span><span class="fl-btns"><i>Website</i><i>Route</i><i>Anrufen</i></span></div></div></div></div><div class="ss s-eis fl-site"></div></div></div></div></div><div class="fl-deck"><div class="fl-slab"><b style="--k:1"></b><b style="--k:2"></b><b style="--k:3"></b><b style="--k:4"></b><b style="--k:5"></b><b style="--k:6"></b><b style="--k:7"></b><b style="--k:8"></b><b style="--k:9"></b></div><i class="fl-hinge"></i><i class="fl-kb"></i><i class="fl-pad"></i><i class="fl-jack"></i></div></div></div>
       <div class="fp-tilt">
@@ -1687,96 +1402,25 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
         <i class="fp-curtain"></i>
       </div></div></div>
     </div>
-  </div>
-  <a class="fm-next" href="#home">Weiter<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></a>
-</section>
-
-<!-- ═══════ Hero ═══════ -->
-<section class="hero" id="home" data-tab="home">
-  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
-  <div class="hero-inner">
-    <div class="hero-main">
-      <p class="callout enter" style="--i:0">Für <b>Cafés, Handwerker, Pensionen</b> und lokale Betriebe</p>
-      <h1>
-        <span class="hl enter" style="--i:0">Endlich online</span>
-        <span class="hl enter" style="--i:1"><span class="key">gefunden.</span></span>
-        <span class="hl hl-2 enter" style="--i:2">Und wieder Zeit für deinen Betrieb.</span>
-      </h1>
-      <p class="hero-sub enter" style="--i:4"><b>Mehr Anfragen, weniger Handarbeit.</b> Ich baue deine Website und automatisiere, was dich heute Zeit kostet. Du schickst mir Infos und Fotos, ich mache den Rest – zum Festpreis.</p>
-      <div class="hero-cta enter" style="--i:5">
-        <a href="#kontakt" class="btn btn-primary btn-lg cta-glint"><span>Kostenloses Erstgespräch sichern</span><svg class="icon icon-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a href="#story" class="more-link">So läuft’s ab<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-      </div>
-      <p class="reassure enter" style="--i:6"><span class="dot" aria-hidden="true"></span><b>In Ø 3 Tagen live</b><i aria-hidden="true">·</i>Unverbindlich<i aria-hidden="true">·</i>Antwort in 24h<i aria-hidden="true">·</i>Festpreis, keine versteckten Kosten</p>
-    </div>
-    <div class="showcase enter" style="--i:3">
-      <div class="sc-pick">
-        <span id="scLabel">Beispiel-Website für</span>
-        <div class="sc-tabs" role="tablist" aria-labelledby="scLabel">
-          <span class="lens" aria-hidden="true"></span>
-          <button type="button" role="tab" id="sc-t-cafe" aria-controls="scPanel" aria-selected="true" data-site="cafe">Café</button>
-          <button type="button" role="tab" id="sc-t-handwerk" aria-controls="scPanel" aria-selected="false" tabindex="-1" data-site="handwerk">Handwerk</button>
-          <button type="button" role="tab" id="sc-t-hotel" aria-controls="scPanel" aria-selected="false" tabindex="-1" data-site="hotel">Pension</button>
+      <div class="fm-ctrl">
+        <button type="button" class="fm-play" aria-label="Animation pausieren"><svg class="icon i-pause" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon i-play" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <div class="fm-line">
+          <div class="fm-caps" aria-hidden="true">
+            <p class="fm-c" data-c="0">Dein Kunde sucht.</p>
+            <p class="fm-c" data-c="1">Er vergleicht.</p>
+            <p class="fm-c" data-c="2">Er entscheidet sich.</p>
+          </div>
+          <div class="fm-segs" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
         </div>
       </div>
-      <div id="scPanel" role="tabpanel" aria-labelledby="sc-t-cafe">
-        <div class="sc-browser">
-          <div class="sc-bar" aria-hidden="true"><i></i><i></i><i></i><span class="sc-url"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 5V4a3 3 0 0 1 6 0v1h.5a1 1 0 0 1 1 1v4.5a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1.5 0h3V4a1.5 1.5 0 0 0-3 0z"/></svg><span id="scUrl"></span></span></div>
-          <div class="ss" id="scDesk"></div>
-        </div>
-        <div class="sc-phone" aria-hidden="true"><div class="sc-phone-screen"><div class="ss" id="scPhone"></div></div></div>
-      </div>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="proof reveal" aria-label="Zahlen">
-      <div class="pf"><strong data-to="3" data-prefix="Ø " data-suffix=" Tage">Ø 3 Tage</strong><span>bis deine Seite live ist</span></div>
-      <div class="pf"><strong data-to="24" data-suffix="h">24h</strong><span>Reaktionszeit</span></div>
-      <div class="pf"><strong data-to="1">1</strong><span>Ansprechpartner, der auch baut</span></div>
-      <div class="pf"><strong data-to="0" data-suffix=" €">0 €</strong><span>versteckte Kosten</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ Problem ═══════ -->
-<section class="section" id="problem" data-tab="home">
-  <div class="wrap">
-    <h2 class="duo reveal">Keine Website – oder eine, die keiner mehr anschaut? <span>Dann landen deine Kunden bei der Konkurrenz.</span></h2>
-    <p class="lead duo-lead reveal">Die Suche von oben passiert jeden Tag, in jeder Branche – beim Elektriker genauso wie bei der Pension. Und die Kunden, die du hast, kosten dich jeden Tag Zeit. Erkennst du dich wieder?</p>
-    <div class="routers">
-      <article class="router reveal">
-        <div class="tile red" aria-hidden="true"><svg class="icon"><use href="#i-eye"/></svg></div>
-        <h3>Online nicht zu finden.</h3>
-        <p>Keine Website, oder eine, die bei Google niemand findet. Wer in deiner Stadt sucht, was du anbietest, landet bei anderen – und du merkst es nicht einmal.</p>
-      </article>
-      <article class="router reveal" style="--d:1">
-        <div class="tile orange" aria-hidden="true"><svg class="icon"><use href="#i-bubble"/></svg></div>
-        <h3>Alt, langsam, unglaubwürdig.</h3>
-        <p>Veraltetes Design, auf dem Handy verrutscht, kein klarer Weg zur Anfrage. Besucher klicken nach Sekunden zurück – und vertrauen dem, der moderner aussieht.</p>
-      </article>
-      <article class="router reveal" style="--d:2">
-        <div class="tile violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></div>
-        <h3>Dein Feierabend gehört dem Papierkram.</h3>
-        <p>Dieselben Fragen am Telefon, Termine auf Zetteln, Rückrufe und Angebote nach Feierabend. Stunden pro Woche für Arbeit, die längst automatisch laufen könnte.</p>
-      </article>
-    </div>
-    <div class="tried reveal">
-      <p class="tried-h">Und vielleicht hast du schon versucht, das zu lösen:</p>
-      <ul>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-xmark"/></svg><span><b>Baukasten am Wochenende.</b> Drei Abende investiert – am Ende sieht es aus wie jede andere Seite.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-xmark"/></svg><span><b>Der Bekannte, der „was mit Computern“ macht.</b> Günstig – bis er keine Zeit mehr hat und niemand mehr etwas ändert.</span></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-xmark"/></svg><span><b>Die große Agentur.</b> Monate gewartet, ständig wechselnde Ansprechpartner, die Rechnung höher als gedacht.</span></li>
-      </ul>
-    </div>
-    <p class="bridge reveal">Dein Problem ist nicht dein Betrieb. <span>Es ist, dass dich online keiner findet – und zu viel Handarbeit an dir hängt. Beides löse ich: eine Website, die Anfragen bringt, und Automatisierungen, die dir Arbeit abnehmen.</span></p>
   </div>
 </section>
 
 <!-- ═══════ Kosten des Nichtstuns ═══════ -->
-<section class="section alt" id="rechner" data-tab="home">
+<section class="section" id="rechner" data-tab="">
   <div class="wrap">
     <h2 class="duo reveal">Was dich das Warten kostet. <span>Rechne es mit deinen eigenen Zahlen nach.</span></h2>
-    <p class="lead duo-lead reveal">Keine Website fühlt sich kostenlos an. Ist es aber nicht: Jede Anfrage, die bei der Konkurrenz landet, und jede Stunde Papierkram hat einen Preis. Schieb die Regler auf deine Werte.</p>
     <div class="calc card reveal" id="calc">
       <div class="calc-in">
         <div class="calc-row">
@@ -1787,215 +1431,16 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
         <div class="calc-row">
           <label for="cVerlust">Kunden pro Monat, die dich online nicht finden <output id="oVerlust" for="cVerlust">2</output></label>
           <input type="range" id="cVerlust" min="0" max="20" step="1" value="2">
-          <small>Lieber vorsichtig schätzen. Schon einer reicht für eine Rechnung.</small>
-        </div>
-        <div class="calc-row">
-          <label for="cStunden">Stunden pro Woche für Anrufe, Termine &amp; Rückfragen <output id="oStunden">3 h</output></label>
-          <input type="range" id="cStunden" min="0" max="20" step="1" value="3">
-        </div>
-        <div class="calc-row">
-          <label for="cWert">Was ist dir eine Stunde deiner Zeit wert? <output id="oWert" for="cWert">40 €</output></label>
-          <input type="range" id="cWert" min="15" max="150" step="5" value="40">
+          <small>Lieber vorsichtig schätzen.</small>
         </div>
       </div>
       <div class="calc-out" aria-live="polite">
-        <span class="lbl">Das kostet dich Nichtstun pro Jahr</span>
-        <span class="big" id="oSumme">13.440 €</span>
-        <div class="split">
-          <span><span>Verlorene Kunden</span><b id="oSumKunden">7.200 €</b></span>
-          <span><span>Zeit für Handarbeit</span><b id="oSumZeit">6.240 €</b></span>
-        </div>
-        <a href="#kontakt" class="btn btn-glass glass">Kostenlosen Website-Check holen<svg class="icon icon-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <span class="lbl">So viel Umsatz entgeht dir pro Jahr</span>
+        <span class="big" id="oSumme">7.200 €</span>
+        <p>Eine Website kostet einmalig ab 490&nbsp;€.</p>
       </div>
     </div>
-    <p class="calc-note reveal">Eine Schätzung mit deinen Zahlen, kein Versprechen. Sie zeigt nur, in welcher Größenordnung du gerade Geld liegen lässt.</p>
-  </div>
-</section>
-
-<!-- ═══════ Story ═══════ -->
-<section class="section alt story-intro" data-tab="home">
-  <div class="wrap">
-    <h2 class="duo reveal" style="margin-bottom:0">Von der Idee zum fertigen Produkt. <span>KSKN Studio baut, du bekommst – auf jedem Gerät perfekt.</span></h2>
-  </div>
-</section>
-<section class="story alt" id="story" data-tab="home" aria-label="Ablauf in vier Kapiteln">
-  <div class="story-sticky">
-    <div class="story-head" aria-live="polite">
-      <p class="eyebrow" id="phTag">Kapitel 1 · Der Auftrag</p>
-      <h3 id="phTitle">Der erste Kontakt</h3>
-    </div>
-    <div class="story-stage">
-      <!-- 1 · iMessage -->
-      <div class="sp"><div class="sp-fit">
-        <div class="iphone" aria-hidden="true"><div class="iphone-screen">
-          <div class="island"></div>
-          <div class="status"><span>9:41</span><span>
-            <svg width="17" height="11" viewBox="0 0 17 11" fill="#fff"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
-            <svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><rect x="22.5" y="4" width="1.8" height="4" rx=".9" fill="#fff" fill-opacity=".4"/></svg>
-          </span></div>
-          <div class="chat-head"><div class="avatar">K</div><b>Kunde ›</b></div>
-          <div class="msgs">
-            <div class="msg-time st" data-s="0,.08">iMessage · Heute 14:23</div>
-            <div class="imsg them st" data-s=".05,.15">Hallo! Ich brauche eine Website für mein Business 💼</div>
-            <div class="typing st" id="typing"><span></span><span></span><span></span></div>
-            <div class="imsg me st" data-s=".38,.48">Kein Problem! Ich kümmere mich darum 🚀</div>
-            <div class="imsg me st" data-s=".5,.6">Schick mir deine Ideen – wir legen gleich los</div>
-            <div class="imsg them st" data-s=".64,.74">Super, ich freue mich! 🎉</div>
-            <div class="read st" data-s=".76,.84">Gelesen 14:24</div>
-          </div>
-          <div class="home-ind"></div>
-        </div></div>
-      </div></div>
-      <!-- 2 · Code -->
-      <div class="sp"><div class="sp-fit">
-        <div class="mac-win" aria-hidden="true">
-          <div class="mac-title"><i></i><i></i><i></i><span>index.html — KSKN</span></div>
-          <div class="code">
-            <div class="gutter">1<br>2<br>3<br>4<br>5<br>6<br>7</div>
-            <div class="lines">
-              <div class="cl"><span class="k">&lt;!DOCTYPE</span> <span class="a">html</span><span class="k">&gt;</span></div>
-              <div class="cl"><span class="k">&lt;html</span> <span class="a">lang</span>=<span class="s">"de"</span><span class="k">&gt;</span></div>
-              <div class="cl">&nbsp;&nbsp;<span class="k">&lt;title&gt;</span>KSKN – Digitale Exzellenz<span class="k">&lt;/title&gt;</span></div>
-              <div class="cl">&nbsp;&nbsp;<span class="c">// Websites, die begeistern</span></div>
-              <div class="cl"><span class="t">.hero</span> { <span class="a">animation</span>: <span class="s">magic 1s</span> }</div>
-              <div class="cl"><span class="k">&lt;section</span> <span class="a">class</span>=<span class="s">"hero"</span><span class="k">&gt;</span></div>
-              <div class="cl">&nbsp;&nbsp;<span class="k">&lt;h1&gt;</span>Websites, die begeistern<span class="k">&lt;/h1&gt;</span></div>
-            </div>
-          </div>
-          <div class="build"><span>BUILDING</span><span class="bar"><i id="bBar"></i></span><b id="bPct">0%</b></div>
-        </div>
-      </div></div>
-      <!-- 3 · Launch -->
-      <div class="sp"><div class="sp-fit">
-        <div class="launch" aria-hidden="true">
-          <div class="live" id="liveBadge"><span class="dot"></span>Website ist live</div>
-          <div class="macbook" id="mbk">
-            <div class="lid"><div class="scr"><div class="site">
-              <div class="site-nav">KSKN Studio<span>Projekt starten</span></div>
-              <div class="site-hero"><h4>Websites, die<br><em>begeistern.</em></h4><p></p><b>Kostenloses Erstgespräch</b></div>
-              <div class="site-cards"><i></i><i></i><i></i></div>
-            </div></div></div>
-            <div class="deck"></div>
-          </div>
-          <div class="iphone sm" id="iph3"><div class="iphone-screen">
-            <div class="island"></div>
-            <div class="site">
-              <div class="site-nav">KSKN<span>Start</span></div>
-              <div class="site-hero"><h4>Websites,<br>die <em>begeistern.</em></h4><b>Anfragen</b></div>
-              <div class="site-cards"><i></i><i></i><i></i><i></i></div>
-            </div>
-            <div class="home-ind"></div>
-          </div></div>
-        </div>
-      </div></div>
-      <!-- 4 · Marketing -->
-      <div class="sp"><div class="sp-fit">
-        <div class="widgets" aria-hidden="true">
-          <div class="wgrid">
-            <div class="widget w1">
-              <div class="wh"><i style="background:linear-gradient(45deg,#FEC053,#F2203E 50%,#B729A8)">◎</i>Instagram</div>
-              <div class="num" id="igN">0</div><div class="cap">Reichweite / Woche</div>
-              <div class="meter"><i style="background:linear-gradient(90deg,#F2203E,#FEC053)"></i></div>
-            </div>
-            <div class="widget w2">
-              <div class="wh"><i style="background:#4285F4">G</i>Google</div>
-              <div class="num">✓</div><div class="cap">Lokal bei Google sichtbar</div>
-              <div class="meter"><i style="background:linear-gradient(90deg,#4285F4,#34A853)"></i></div>
-            </div>
-            <div class="widget w3">
-              <div class="wh"><i style="background:var(--accent);color:var(--on-accent)">◉</i>Besucher</div>
-              <div class="num" id="visN">0</div><div class="cap">Website / Monat</div>
-              <div class="meter"><i style="background:var(--accent)"></i></div>
-            </div>
-          </div>
-          <div class="widget chart">
-            <div class="cap">Anfragen pro Monat</div>
-            <div class="cbars"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            <div class="cmonths"><span>Jan</span><span>Feb</span><span>Mär</span><span>Apr</span><span>Mai</span><span>Jun</span></div>
-          </div>
-        </div>
-      </div></div>
-    </div>
-    <div class="story-nav glass" data-refract>
-      <button type="button" data-ph="0"><span>Auftrag</span><span class="track"><i></i></span><b class="sr-only">Kapitel 1</b></button>
-      <button type="button" data-ph="1"><span>Entwicklung</span><span class="track"><i></i></span><b class="sr-only">Kapitel 2</b></button>
-      <button type="button" data-ph="2"><span>Launch</span><span class="track"><i></i></span><b class="sr-only">Kapitel 3</b></button>
-      <button type="button" data-ph="3"><span>Marketing</span><span class="track"><i></i></span><b class="sr-only">Kapitel 4</b></button>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ About ═══════ -->
-<section class="section alt" id="about" data-tab="about" data-nav="about">
-  <div class="wrap about-grid">
-    <h2 class="duo reveal" style="margin-bottom:0">Kein Agentur-Apparat. <span>Ein Ansprechpartner.</span></h2>
-    <p class="about-lead" id="aboutLead">Ich bin Kubilay – Gründer von KSKN Studio. Ich baue Websites, die nicht nur gut aussehen, sondern für dein Business arbeiten.</p>
-    <div class="about-body">
-      <p class="reveal">Angefangen hat alles mit einer simplen Frage: Warum sehen so viele Business-Websites gleich aus – und verkaufen trotzdem nichts? Genau da setze ich an. Statt Baukasten-Templates bekommst du ein durchdachtes digitales System: Design, das führt. Texte, die überzeugen. Technik, die läuft.</p>
-      <p class="reveal" style="--d:1">Bei KSKN redest du direkt mit der Person, die auch baut. Keine Weitergabe an Praktikanten, keine Warteschleifen, keine versteckten Kosten. Ich nehme mir dein Projekt persönlich vor – und behandle es, als wäre es mein eigenes.</p>
-    </div>
-    <div class="sign reveal">
-      <div class="avatar-k" aria-hidden="true">K</div>
-      <div><b>Kubilay</b><span>Gründer &amp; Entwickler · KSKN Studio</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ Leistungs-Stack ═══════ -->
-<section class="section" id="paket" data-tab="about">
-  <div class="wrap">
-    <h2 class="duo reveal">Alles drin. Ein Festpreis. <span>Und fast keine Arbeit für dich.</span></h2>
-    <div class="stack">
-      <div class="card reveal">
-        <h3>Was du bekommst</h3>
-        <ul>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Eine Website nur für deinen Betrieb.</b> Kein Template, sondern Design und Texte, die zu dir passen.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Perfekt auf dem Handy.</b> Da, wo deine Kunden suchen.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Gefunden bei Google.</b> Aufgebaut, damit dich Leute in deiner Stadt finden.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Ein klarer Weg zur Anfrage.</b> Anrufen, WhatsApp, Termin: ein Klick.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Auf Wunsch Automatisierungen.</b> Anfragen, Termine und Erinnerungen laufen von selbst.</span></li>
-          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Einweisung und 30 Tage Hilfe nach dem Launch.</b> Danach auf Wunsch Betreuung für 29&nbsp;€ im Monat.</span></li>
-        </ul>
-      </div>
-      <div class="card reveal" style="--d:1">
-        <h3>Wer was macht</h3>
-        <dl class="effort">
-          <dt class="you">Du</dt><dd>Schickst mir Infos, Fotos und was dir wichtig ist. Per WhatsApp, wie es dir passt.</dd>
-          <dt>Ich</dt><dd>Mache alles andere: Konzept, Design, Texte, Technik, Google, Live-Gang.</dd>
-          <dt class="you">Du</dt><dd>Schaust dir die Zwischenstände an und sagst, was du ändern willst.</dd>
-          <dt>Ich</dt><dd>Setze deine Änderungen um. Online geht die Seite erst, wenn du sie freigibst.</dd>
-        </dl>
-      </div>
-    </div>
-    <div class="stack-foot reveal">
-      <p>In Ø 3 Tagen live. Preis steht fest, bevor es losgeht.</p>
-      <a href="#kontakt" class="btn btn-primary btn-lg"><span>Kostenloses Erstgespräch sichern</span><svg class="icon icon-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════ Guarantee ═══════ -->
-<section class="section" id="garantie" data-tab="about" data-nav="about">
-  <div class="wrap">
-    <h2 class="duo reveal">Dein Risiko: null. <span>Warum du hier nichts falsch machen kannst.</span></h2>
-    <p class="lead duo-lead reveal">Die größte Hürde vor einem Projekt ist die Unsicherheit. Deshalb räume ich sie komplett aus dem Weg.</p>
-    <div class="routers">
-      <article class="router reveal">
-        <div class="tile green" aria-hidden="true"><svg class="icon"><use href="#i-loop"/></svg></div>
-        <h3>Zahlen erst nach Freigabe.</h3>
-        <p>Du siehst die fertige Seite, bevor du zahlst. Gefällt sie dir nach den Korrekturrunden nicht, zahlst du nichts und sie geht nicht online.</p>
-      </article>
-      <article class="router reveal" style="--d:1">
-        <div class="tile cyan" aria-hidden="true"><svg class="icon"><use href="#i-tag"/></svg></div>
-        <h3>Festpreis vor Projektstart.</h3>
-        <p>Du kennst den Preis, bevor es losgeht. Keine versteckten Kosten, keine bösen Überraschungen auf der Rechnung.</p>
-      </article>
-      <article class="router reveal" style="--d:2">
-        <div class="tile violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></div>
-        <h3>Termin-Garantie.</h3>
-        <p>In 7 Tagen online, bei Komplett in 14. Sonst zahlst du 20 % weniger. Einzige Bedingung: Die Frist zählt erst, wenn alle Inhalte da sind.</p>
-      </article>
-    </div>
+    <p class="calc-note reveal">Eine Schätzung mit deinen Zahlen, kein Versprechen.</p>
   </div>
 </section>
 
@@ -2020,6 +1465,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Bei Google angemeldet</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Domain auf deinen Namen</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>1 Korrekturrunde</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Einweisung und 30 Tage Hilfe danach</span></li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>In 7 Tagen online</span></li>
         </ul>
       </article>
@@ -2059,6 +1505,14 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
         </ul>
       </article>
     </div>
+    <div class="promise reveal" id="garantie">
+      <h3>Dein Risiko: null.</h3>
+      <ul>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-loop"/></svg><div><b>Zahlen erst nach Freigabe.</b><p>Gefällt dir die Seite nach den Korrekturrunden nicht, zahlst du nichts und sie geht nicht online.</p></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><div><b>Fester Preis vor dem Start.</b><p>Du kennst ihn, bevor es losgeht. Auf der Rechnung steht genau dieser Betrag.</p></div></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><div><b>Termin-Garantie.</b><p>In 7 Tagen online, bei Komplett in 14. Sonst zahlst du 20&nbsp;% weniger.</p></div></li>
+      </ul>
+    </div>
     <div class="extras reveal">
       <h3>Dazu, wenn du es brauchst</h3>
       <dl>
@@ -2072,39 +1526,63 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   </div>
 </section>
 
+<!-- ═══════ Problem ═══════ -->
+<section class="section" id="problem" data-tab="">
+  <div class="wrap">
+    <h2 class="duo reveal">Woran es meistens hängt. <span>Erkennst du dich wieder?</span></h2>
+    <p class="lead duo-lead reveal">7 von 10 Deutschen erwarten, dass ein Café oder Restaurant eine Website hat (<a class="src" href="https://www.bitkom.org/Presse/Presseinformation/Restaurants-und-Cafes-Online-Bewertungen-entscheidend" target="_blank" rel="noopener">Bitkom, 2024</a>). Fehlt sie, ist sie veraltet oder läuft alles übers Telefon, kostet dich das Kunden und Zeit.</p>
+    <div class="routers">
+      <article class="router reveal">
+        <div class="tile red" aria-hidden="true"><svg class="icon"><use href="#i-eye"/></svg></div>
+        <h3>Online nicht zu finden.</h3>
+        <p>Keine Website, oder eine, die bei Google niemand findet. Wer in deiner Stadt sucht, was du anbietest, landet bei anderen – und du merkst es nicht einmal.</p>
+      </article>
+      <article class="router reveal" style="--d:1">
+        <div class="tile orange" aria-hidden="true"><svg class="icon"><use href="#i-bubble"/></svg></div>
+        <h3>Alt, langsam, unglaubwürdig.</h3>
+        <p>Veraltetes Design, auf dem Handy verrutscht, kein klarer Weg zur Anfrage. Besucher klicken nach Sekunden zurück – und vertrauen dem, der moderner aussieht.</p>
+      </article>
+      <article class="router reveal" style="--d:2">
+        <div class="tile violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></div>
+        <h3>Dein Feierabend gehört dem Papierkram.</h3>
+        <p>Dieselben Fragen am Telefon, Termine auf Zetteln, Rückrufe und Angebote nach Feierabend. Stunden pro Woche für Arbeit, die längst automatisch laufen könnte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ Ablauf ═══════ -->
+<section class="section alt" id="ablauf" data-tab="">
+  <div class="wrap">
+    <h2 class="duo reveal">So läuft’s ab. <span>Du schickst, ich baue, du gibst frei.</span></h2>
+    <ol class="steps">
+      <li class="reveal"><h3>Du schickst mir Infos und Fotos.</h3><p>Per WhatsApp, wann es dir passt, auch abends. Dazu, was dir wichtig ist.</p></li>
+      <li class="reveal" style="--d:1"><h3>Ich baue deine Website.</h3><p>Konzept, Design, Texte, Technik und Google mache ich. Auf Wunsch laufen Anfragen, Termine und Erinnerungen danach automatisch.</p></li>
+      <li class="reveal" style="--d:2"><h3>Du gibst sie frei.</h3><p>Du siehst die fertige Seite und sagst, was du ändern willst. Online geht sie erst, wenn du zustimmst.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ═══════ About ═══════ -->
+<section class="section" id="about" data-tab="" data-nav="about">
+  <div class="wrap about-grid">
+    <h2 class="duo reveal" style="margin-bottom:0">Kein Agentur-Apparat. <span>Ein Ansprechpartner.</span></h2>
+    <p class="about-lead" id="aboutLead">Ich bin Kubilay – Gründer von KSKN Studio. Ich baue Websites, die nicht nur gut aussehen, sondern für dein Business arbeiten.</p>
+    <p class="about-body reveal">Bei mir redest du direkt mit der Person, die auch baut. Ich nehme mir dein Projekt persönlich vor und behandle es, als wäre es mein eigenes.</p>
+    <div class="sign reveal">
+      <!-- Foto: assets/img/kubilay.webp anlegen und die Zeile darunter durch <img class="avatar-k" src="assets/img/kubilay.webp" width="112" height="112" alt="Kubilay"> ersetzen -->
+      <div class="avatar-k" aria-hidden="true">K</div>
+      <div><b>Kubilay</b><span>Gründer &amp; Entwickler · KSKN Studio</span></div>
+    </div>
+    <a class="about-more reveal" href="arbeiten.html">Meine Arbeiten ansehen<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+  </div>
+</section>
+
 <!-- ═══════ FAQ ═══════ -->
-<section class="section" id="faq" data-tab="kontakt" data-nav="faq">
+<section class="section alt" id="faq" data-tab="kontakt" data-nav="faq">
   <div class="wrap">
     <h2 class="duo reveal">Häufige Fragen. <span>Was du vielleicht noch wissen willst.</span></h2>
     <div class="faq card reveal">
-      <details>
-        <summary>Was kostet eine Website bei KSKN Studio?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Eine Seite kostet 490&nbsp;€, bis 6 Seiten 990&nbsp;€ und bis 12 Seiten 1.490&nbsp;€. Die beiden größeren Pakete kannst du auch mieten, ab 79&nbsp;€ im Monat. Was drin ist, steht oben bei den <a href="#preise">Preisen</a>. Im kostenlosen Erstgespräch klären wir, welches Paket zu dir passt, und der Preis gilt dann auch.</p></div>
-      </details>
-      <details>
-        <summary>Wie lange dauert es, bis meine Website fertig ist?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Im Schnitt etwa 3 Tage. Garantiert sind 7 Tage, beim Paket Komplett 14. Schaffe ich das nicht, zahlst du 20 % weniger: beim Kauf auf den Preis, bei der Miete auf die Startgebühr. Die Frist zählt, sobald alle Inhalte da sind. Zeit, in der ich auf deine Rückmeldung warte, zählt nicht mit.</p></div>
-      </details>
-      <details>
-        <summary>Was passiert, wenn ich miete?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Du zahlst eine Startgebühr und 24 Monate lang einen festen Betrag. Hosting und kleine Änderungen sind dabei. Nach den 24 Monaten gehört die Website dir und die Miete endet. Wenn du magst, buchst du danach die Betreuung für 29&nbsp;€ im Monat. Insgesamt zahlst du beim Mieten etwas mehr als beim Kauf, dafür musst du nicht alles auf einmal zahlen.</p></div>
-      </details>
-      <details>
-        <summary>Was, wenn mir das Design nicht gefällt?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Dann ändern wir es. Bei Start ist eine Korrekturrunde drin, bei Anfragen und Komplett sind es zwei. Du zahlst erst, wenn du die Seite freigibst. Gefällt sie dir dann immer noch nicht, zahlst du nichts.</p></div>
-      </details>
-      <details>
-        <summary>Betreust du die Website auch nach dem Launch?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Ja. Einweisung und 30 Tage Hilfe nach dem Livegang sind immer dabei. Danach kannst du die Betreuung für 29&nbsp;€ im Monat buchen, mit Hosting und kleinen Änderungen bis 15 Minuten im Monat. Sie ist monatlich kündbar und kein Muss. Bei der Miete ist sie schon drin.</p></div>
-      </details>
-      <details>
-        <summary>Mit wem arbeite ich zusammen?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Direkt mit mir – Kubilay, Gründer und Entwickler von KSKN Studio. Keine Weitergabe an Dritte, keine Warteschleifen. Die Person, mit der du sprichst, ist die Person, die baut.</p></div>
-      </details>
-      <details>
-        <summary>Ich habe gerade keine Zeit für so ein Projekt.<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Genau deshalb mache ich das so. Du schickst mir Infos und Fotos, wann es dir passt, auch abends per WhatsApp. Den Rest erledige ich. Und die Automatisierungen sind dafür da, dass du danach mehr Zeit hast als vorher, nicht weniger.</p></div>
-      </details>
       <details>
         <summary>Reicht nicht Instagram oder mein Google-Eintrag?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
         <div class="ans"><p>Beides ist gut, aber beides gehört dir nicht. Auf Instagram scrollt man weiter, im Google-Eintrag stehen fünf Konkurrenten direkt daneben. Deine Website ist der Ort, an dem ein Interessent alles findet, was er braucht, und direkt anfragt. Instagram und Google schicken die Leute dann genau dorthin.</p></div>
@@ -2114,8 +1592,20 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
         <div class="ans"><p>Am Anfang ja. Die Frage ist, was eine Seite bringt, nicht was sie kostet. Schon ein, zwei zusätzliche Kunden im Monat machen den Unterschied, rechne es oben im Rechner mit deinen Zahlen nach. Dazu kommt: Bei mir steht der Preis vorher fest, der Termin ist garantiert und du hast auch danach jemanden, der antwortet.</p></div>
       </details>
       <details>
-        <summary>Ich kenne mich mit Technik überhaupt nicht aus.<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <div class="ans"><p>Musst du auch nicht. Du kennst deinen Betrieb, ich kenne die Technik. Wenn du WhatsApp schreiben kannst, kannst du mit mir zusammenarbeiten. Nach dem Launch zeige ich dir in Ruhe, was du wissen musst, und für alles andere bin ich da.</p></div>
+        <summary>Wie lange dauert es, bis meine Website fertig ist?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>Garantiert sind 7 Tage, beim Paket Komplett 14. Schaffe ich das nicht, zahlst du 20 % weniger: beim Kauf auf den Preis, bei der Miete auf die Startgebühr. Die Frist zählt, sobald alle Inhalte da sind. Zeit, in der ich auf deine Rückmeldung warte, zählt nicht mit.</p></div>
+      </details>
+      <details>
+        <summary>Was, wenn mir das Design nicht gefällt?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>Dann ändern wir es. Bei Start ist eine Korrekturrunde drin, bei Anfragen und Komplett sind es zwei. Du zahlst erst, wenn du die Seite freigibst. Gefällt sie dir dann immer noch nicht, zahlst du nichts.</p></div>
+      </details>
+      <details>
+        <summary>Was passiert, wenn ich miete?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>Du zahlst eine Startgebühr und 24 Monate lang einen festen Betrag. Hosting und kleine Änderungen sind dabei. Nach den 24 Monaten gehört die Website dir und die Miete endet. Wenn du magst, buchst du danach die Betreuung für 29&nbsp;€ im Monat. Insgesamt zahlst du beim Mieten etwas mehr als beim Kauf, dafür musst du nicht alles auf einmal zahlen.</p></div>
+      </details>
+      <details>
+        <summary>Betreust du die Website auch nach dem Launch?<svg class="icon" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <div class="ans"><p>Ja. Einweisung und 30 Tage Hilfe nach dem Livegang sind immer dabei. Danach kannst du die Betreuung für 29&nbsp;€ im Monat buchen, mit Hosting und kleinen Änderungen bis 15 Minuten im Monat. Sie ist monatlich kündbar und kein Muss. Bei der Miete ist sie schon drin.</p></div>
       </details>
     </div>
   </div>
@@ -2125,23 +1615,13 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 <section class="section cta" id="kontakt" data-tab="kontakt">
   <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
   <div class="wrap">
-    <div class="cta-mark reveal" aria-hidden="true">K</div>
     <p class="chip plain reveal"><span class="dot" aria-hidden="true"></span><span>Aktuell verfügbar</span></p>
     <h2 class="h2 reveal" style="--d:1">Bereit, endlich <span class="accent">online gefunden zu werden?</span></h2>
-    <p class="lead reveal" style="--d:2">Jede Woche ohne überzeugende Website landen Kunden bei der Konkurrenz. Das erste Gespräch ist kostenlos – danach weißt du genau, was möglich ist. Ohne Verpflichtung.</p>
+    <p class="lead reveal" style="--d:2">Schick mir den Namen deines Betriebs und deinen Ort. Innerhalb von 24 Stunden bekommst du drei konkrete Vorschläge, die dir mehr Anfragen bringen. Das kostet nichts, und sie gehören dir, auch wenn wir nie zusammenarbeiten.</p>
     <div class="ctas reveal" style="--d:3">
-      <a href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20h%C3%A4tte%20gern%20den%20kostenlosen%20Website-Check.%20Mein%20Betrieb%3A%20" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg><span>Per WhatsApp schreiben</span></a>
-      <a href="mailto:studio.kskn@gmail.com?subject=Kostenloser%20Website-Check&amp;body=Hallo%20Kubilay%2C%0A%0Amein%20Betrieb%3A%20%0AOrt%3A%20%0AWebsite%20(falls%20vorhanden)%3A%20" class="btn btn-glass glass"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Per E-Mail</span></a>
+      <a href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20Website.%20Mein%20Betrieb%3A%20" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg><span>Per WhatsApp anfragen</span></a>
+      <a href="mailto:studio.kskn@gmail.com?subject=Anfrage%20Website&amp;body=Hallo%20Kubilay%2C%0A%0Amein%20Betrieb%3A%20%0AOrt%3A%20%0AWebsite%20(falls%20vorhanden)%3A%20" class="btn btn-glass glass"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Per E-Mail</span></a>
     </div>
-    <div class="check-offer reveal" style="--d:3">
-      <b>Noch nicht sicher? Hol dir erst den kostenlosen Website-Check.</b>
-      <p>Schick mir den Namen deines Betriebs und deinen Ort. Ich schaue mir an, wie du online gefunden wirst, und schicke dir innerhalb von 24 Stunden drei konkrete Dinge, die dir mehr Anfragen bringen. Gehört dir, auch wenn wir nie zusammenarbeiten.</p>
-    </div>
-    <p class="trust reveal" style="--d:4">
-      <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Antwort innerhalb von 24h</span>
-      <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Festpreis-Angebot</span>
-      <span><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Termin-Garantie</span>
-    </p>
   </div>
 </section>
 
@@ -2153,15 +1633,15 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     <nav aria-label="Rechtliches">
       <a href="impressum.html">Impressum</a>
       <a href="datenschutz.html">Datenschutz</a>
-      <a href="mailto:studio.kskn@gmail.com">Kontakt</a>
+      <a href="#kontakt">Kontakt</a>
     </nav>
+    <div class="theme-seg" role="radiogroup" aria-label="Darstellung">
+      <span class="lens" aria-hidden="true"></span>
+      <button type="button" role="radio" data-opt="auto" aria-checked="false" aria-label="Automatisch (wie Gerät)" title="Automatisch (wie Gerät)"><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg></button>
+      <button type="button" role="radio" data-opt="light" aria-checked="false" aria-label="Hell" title="Hell"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" role="radio" data-opt="dark" aria-checked="false" aria-label="Dunkel" title="Dunkel"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
   </div>
-  <p class="wrap credits">Fotos der Beispiel-Websites via Wikimedia Commons:
-    <a href="https://commons.wikimedia.org/wiki/File:Latte_in_a_coffee_machine_(Unsplash).jpg" rel="noopener">Blake Richard Verdoorn</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>),
-    Shixart1985 (<a href="https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Serving_coffee_in_a_cafe_during_the_morning_hours_with_a_waiter_carrying_a_tray_of_drinks_for_customers.jpg" rel="noopener">2</a>; <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>),
-    Jorge Royan (<a href="https://commons.wikimedia.org/wiki/File:Vintage_smith%27s_workshop_-_0169.jpg" rel="noopener">1</a>, <a href="https://commons.wikimedia.org/wiki/File:Vintage_smith%27s_workshop_-_0180.jpg" rel="noopener">2</a>; <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>),
-    <a href="https://commons.wikimedia.org/wiki/File:Moltb%C3%A6rtinden_and_Breiflogtinden_over_Reinev%C3%A5gen_in_Moskenes,_Nordland,_Norway,_2022_June.jpg" rel="noopener">Ximonic (Simo Räsänen)</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>),
-    <a href="https://commons.wikimedia.org/wiki/File:Bekah_Russom_2017-04-02_(Unsplash).jpg" rel="noopener">Bekah Russom</a>, <a href="https://commons.wikimedia.org/wiki/File:Healthy_Breakfast_1_(Unsplash).jpg" rel="noopener">Carissa Gan</a> (CC0). Zugeschnitten und verkleinert.</p>
 </footer>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="lgDefs"></defs></svg>
@@ -2173,13 +1653,10 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const map = (v, a, b) => clamp((v - a) / (b - a));
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
-  const smooth = t => t * t * (3 - 2 * t);
   const mqMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mqTransp = matchMedia('(prefers-reduced-transparency: reduce)');
   let reduce = mqMotion.matches;
   mqMotion.addEventListener?.('change', e => { reduce = e.matches; frame(); });
-  const fmt = n => n.toLocaleString('de-DE');
 
   /* ───── Liquid Glass refraction (Chromium: SVG displacement in backdrop-filter) ───── */
   const chromium = !!(navigator.userAgentData && navigator.userAgentData.brands.some(b => /Chromium/i.test(b.brand)));
@@ -2267,23 +1744,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
     io.unobserve(e.target);
-    $$('[data-to]', e.target).forEach(count);
-    if (e.target.matches('[data-to]')) count(e.target);
   }), { threshold: .14, rootMargin: '0px 0px -6% 0px' });
   $$('.reveal').forEach(el => io.observe(el));
-
-  function count(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = 1;
-    const to = +el.dataset.to, pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
-    if (reduce) { el.textContent = pre + to + suf; return; }
-    const t0 = performance.now(), dur = 1400;
-    (function step(now) {
-      const t = Math.min((now - t0) / dur, 1);
-      el.textContent = pre + Math.round(easeOut(t) * to) + suf;
-      if (t < 1) requestAnimationFrame(step);
-    })(t0);
-  }
 
   /* ───── Morphing lens (selection indicator) ───── */
   function moveLens(lens, target) {
@@ -2325,7 +1787,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     let cur = spySections[0];
     for (const s of spySections) if (s.getBoundingClientRect().top <= vh * .42) cur = s;
     setNav(cur.dataset.nav || null);
-    setTab(cur.dataset.tab || 'home');
+    setTab(cur.dataset.tab || null);
   }
   function relayoutLenses() {
     const a = curNav && $(`a[data-key="${curNav}"]`, topLinks);
@@ -2338,12 +1800,12 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 
   /* ───── Hero parallax ───── */
   const heroEl = $('.hero'), heroInner = $('.hero-inner');
-  let heroTop = heroEl.offsetTop;   // the search intro sits above the hero
+  let heroTop = heroEl.offsetTop;
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { heroEl.classList.add('go'); o.disconnect(); } }, { threshold: .12 }).observe(heroEl);
   function hero(y, vh) {
     y -= heroTop;
     if (y > vh * 1.3) return;
-    // stacked hero (tablet/phone) is taller than the screen: fading it would hide the showcase
+    // stacked hero (tablet/phone) is taller than the screen: fading it would hide the film
     if (reduce || innerWidth <= 900) { heroInner.style.transform = ''; heroInner.style.opacity = ''; return; }
     const p = clamp(y / (vh * .9));
     heroInner.style.transform = `translate3d(0,${p * vh * .16}px,0) scale(${1 - p * .06})`;
@@ -2363,107 +1825,6 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
     wEls.forEach((w, i) => w.classList.toggle('on', i < n));
   }
 
-  /* ───── Scroll story ───── */
-  const story = $('#story'), sps = $$('.sp', story), N = sps.length;
-  const stage = $('.story-stage'), head = $('.story-head');
-  const phTag = $('#phTag'), phTitle = $('#phTitle');
-  const navBtns = $$('.story-nav button'), fills = navBtns.map(b => $('.track i', b));
-  const PH = [
-    ['Kapitel 1 · Der Auftrag', 'Der erste Kontakt'],
-    ['Kapitel 2 · Die Entwicklung', 'Ich baue deine Website'],
-    ['Kapitel 3 · Der Launch', 'Deine Website ist live'],
-    ['Kapitel 4 · Das Marketing', 'Kunden finden dich']
-  ];
-  let curPh = 0, swapT;
-  function setPhase(i) {
-    curPh = i;
-    navBtns.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
-    clearTimeout(swapT);
-    head.classList.add('swap');
-    swapT = setTimeout(() => { phTag.textContent = PH[i][0]; phTitle.textContent = PH[i][1]; head.classList.remove('swap'); }, 220);
-  }
-  navBtns[0].setAttribute('aria-current', 'step');
-  navBtns.forEach((b, i) => b.addEventListener('click', () => {
-    const total = story.offsetHeight - innerHeight;
-    scrollTo({ top: story.offsetTop + total * ((i + .55) / N), behavior: reduce ? 'auto' : 'smooth' });
-  }));
-  function fitStory() {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    $$('.sp-fit', story).forEach(f => {
-      const s = Math.min(1, (W - 24) / f.offsetWidth, (H - 8) / f.offsetHeight);
-      f.style.setProperty('--fit', s.toFixed(3));
-    });
-  }
-  const pop = (el, v) => { el.style.opacity = v; el.style.transform = reduce ? '' : `translateY(${(1 - v) * 10}px) scale(${.92 + .08 * v})`; };
-  const p1 = $$('.st[data-s]', sps[0]).map(el => [el, ...el.dataset.s.split(',').map(Number)]);
-  const typing = $('#typing');
-  const codeLines = $$('.cl', sps[1]);
-  const bBar = $('#bBar'), bPct = $('#bPct');
-  const mbk = $('#mbk'), iph3 = $('#iph3'), live = $('#liveBadge');
-  const igN = $('#igN'), visN = $('#visN');
-  const widgets = $$('.widget', sps[3]), meters = $$('.meter i', sps[3]), cbars = $$('.cbars i', sps[3]);
-  const CB = [.18, .3, .44, .6, .78, 1];
-  const drive = [
-    t => {
-      p1.forEach(([el, a, b]) => pop(el, map(t, a, b)));
-      pop(typing, Math.max(0, map(t, .18, .24) - map(t, .36, .4)));
-      typing.style.display = t > .4 ? 'none' : '';
-    },
-    t => {
-      codeLines.forEach((el, i) => {
-        const v = map(t, .04 + i * .09, .12 + i * .09);
-        el.style.opacity = v; el.style.transform = reduce ? '' : `translateX(${(1 - v) * -8}px)`;
-      });
-      const p = map(t, .08, .86);
-      bBar.style.transform = `scaleX(${p})`;
-      bPct.textContent = Math.round(p * 100) + '%';
-    },
-    t => {
-      const a = easeOut(map(t, .02, .38)), b = easeOut(map(t, .16, .52)), c = easeOut(map(t, .5, .7));
-      mbk.style.opacity = a; iph3.style.opacity = b; live.style.opacity = c;
-      if (!reduce) {
-        mbk.style.transform = `translateY(${(1 - a) * 40}px) scale(${.94 + .06 * a})`;
-        iph3.style.transform = `translate(${(1 - b) * 40}px,${(1 - b) * 20}px) scale(${.92 + .08 * b})`;
-        live.style.transform = `translate(-50%,${(1 - c) * 10}px) scale(${.9 + .1 * c})`;
-      }
-    },
-    t => {
-      widgets.forEach((w, i) => {
-        const v = easeOut(map(t, .02 + i * .07, .2 + i * .07));
-        w.style.opacity = v; w.style.transform = reduce ? '' : `translateY(${(1 - v) * 24}px) scale(${.96 + .04 * v})`;
-      });
-      const k = easeOut(map(t, .15, .6));
-      igN.textContent = fmt(Math.round(12400 * k / 100) * 100);
-      visN.textContent = fmt(Math.round(3800 * k / 10) * 10);
-      meters.forEach((m, i) => m.style.transform = `scaleX(${easeOut(map(t, .15 + i * .05, .6 + i * .05))})`);
-      cbars.forEach((b, i) => b.style.transform = `scaleY(${Math.max(.04, CB[i] * easeOut(map(t, .3 + i * .05, .72 + i * .05)))})`);
-    }
-  ];
-  function storyFrame(vh) {
-    const r = story.getBoundingClientRect();
-    if (r.bottom < -vh || r.top > vh * 2) return;
-    const total = story.offsetHeight - vh;
-    const p = clamp(-r.top / total), f = p * N;
-    const idx = Math.min(N - 1, Math.floor(f));
-    if (idx !== curPh) setPhase(idx);
-    sps.forEach((el, i) => {
-      let d = f - (i + .5);
-      if (i === 0 && d < 0) d = 0;
-      if (i === N - 1 && d > 0) d = 0;
-      const s = smooth(map(Math.abs(d), .34, .62));
-      const op = 1 - s;
-      el.style.opacity = op;
-      el.style.visibility = op < .01 ? 'hidden' : 'visible';
-      if (reduce) { el.style.transform = ''; el.style.filter = ''; }
-      else {
-        el.style.transform = `translateY(${(d < 0 ? 1 : -1) * 36 * s}px) scale(${d < 0 ? 1 - .07 * s : 1 + .05 * s})`;
-        el.style.filter = s > .02 ? `blur(${(12 * s).toFixed(1)}px)` : '';
-      }
-      if (op > 0) drive[i](clamp(f - i));
-      fills[i].style.transform = `scaleX(${clamp(f - i)})`;
-    });
-  }
-
   /* ───── Bars: compact top bar + minimizing tab bar ───── */
   let lastY = scrollY;
   function bars(y) {
@@ -2479,19 +1840,15 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   function frame() {
     ticking = false;
     const y = scrollY, vh = innerHeight;
-    bars(y); hero(y, vh); spy(vh); wordsFrame(vh); storyFrame(vh);
+    bars(y); hero(y, vh); spy(vh); wordsFrame(vh);
   }
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener('scroll', req, { passive: true });
-  addEventListener('resize', () => { heroTop = heroEl.offsetTop; fitStory(); relayoutLenses(); req(); });
-  fitStory();
+  addEventListener('resize', () => { heroTop = heroEl.offsetTop; relayoutLenses(); req(); });
   frame();
-  if (document.fonts) document.fonts.ready.then(() => { heroTop = heroEl.offsetTop; fitStory(); relayoutLenses(); });
+  if (document.fonts) document.fonts.ready.then(() => { heroTop = heroEl.offsetTop; relayoutLenses(); });
 
-  /* ───── Showcase: a sample website per industry, rebuilt on demand ───── */
-  // Photographs: licensed stand-ins (Wikimedia Commons), credited in the footer
-  const pic = (f, pos = '50% 50%', subject = '') =>
-    `<img src="assets/img/${f}" alt="" decoding="async" style="object-position:${pos}" data-source="library-057" data-subject="${subject}">`;
+  /* ───── Café EisBar: die Website, die im Film aufgeht ───── */
   // Café EisBar (echte Kundenseite): Bausteine für Laptop und Handy, Texte und Sorten wie auf der Seite
   const EIS = {
     pin: '<svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
@@ -2511,59 +1868,6 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
           <div class="e-copy"><small class="e-kick">Gelateria · Caféteria</small><h4>Italienisches Eis <em>direkt an der Ruhr</em> in Mülheim</h4><p>Jeden Tag frisch im Haus gemacht, nach unveränderter Familienrezeptur. Dazu Eisbecher, Riesen-Waffeln und Kaffee unter unseren türkisen Schirmen.</p><div class="e-acts"><span class="ss-btn e-go">34 Sorten</span><span class="e-ghost">${EIS.tel}Anrufen</span></div></div>
           <div class="e-status"><b><i></i>Jetzt geöffnet</b><span>Heute bis 21 Uhr. Komm vorbei, die Theke ist voll.</span><span class="e-addr">${EIS.pin}<span>Ruhrpromenade 1, 45468 Mülheim an der Ruhr · <u>Route</u></span></span></div></div>`;
   const SITES = {
-    cafe: {
-      url: 'cafe-kornblume.de', name: 'Kornblume', title: 'Frühstück, das den Tag rettet.',
-      vars: '--sb:#F6EFE6;--si:#2B1B10;--sa:#A9471F;--sf:Georgia,"Times New Roman",serif',
-      imgs: ['photo-m61713028-960.webp', 'photo-m187311853-1200.webp', 'photo-m189498721-500.webp'],
-      desk: () => `
-        <div class="ss-nav" style="--k:0"><b class="ss-logo">Kornblume</b><span class="ss-links"><span>Karte</span><span>Frühstück</span><span>Kontakt</span></span></div>
-        <div class="c-copy" style="--k:1">
-          <h4>Frühstück, <b>das den Tag rettet.</b></h4>
-          <p>Hausgemachte Kuchen und Kaffee aus der Region – mitten in Ruhrort.</p>
-          <span class="ss-btn">Tisch reservieren</span>
-          <div class="c-thumbs"><div class="ss-pic">${pic('photo-m187311853-1200.webp', '58% 50%', 'bar')}</div><div class="ss-pic">${pic('photo-m189498721-500.webp', '45% 60%', 'bar')}</div><span>Täglich ab 8 Uhr</span></div>
-        </div>
-        <div class="ss-pic c-arch" style="--k:2">${pic('photo-m61713028-960.webp', '60% 50%', 'bar')}</div>`,
-      phone: () => `
-        <div class="ss-nav" style="--k:0"><b class="ss-logo">Kornblume</b><span class="ss-burger"><i></i><i></i></span></div>
-        <div class="ss-pic c-arch" style="--k:1">${pic('photo-m61713028-960.webp', '60% 50%', 'bar')}</div>
-        <h4 style="--k:2">Frühstück, <b>das den Tag rettet.</b></h4>
-        <p style="--k:2">Kuchen und Kaffee aus der Region.</p>
-        <span class="ss-btn" style="--k:3">Tisch reservieren</span>
-        <div class="c-thumbs" style="--k:4"><div class="ss-pic">${pic('photo-m187311853-1200.webp', '58% 50%', 'bar')}</div><div class="ss-pic">${pic('photo-m189498721-500.webp', '45% 60%', 'bar')}</div><span>Täglich ab 8 Uhr</span></div>`
-    },
-    handwerk: {
-      url: 'brandt-metallbau.de', name: 'Brandt Metallbau', title: 'Geländer, Tore, Treppen. Aus Duisburg.',
-      vars: '--sb:#0E0D0C;--si:#F4EFEA;--sa:#FF6B1A;--so:#160B04;--sf:var(--font-display);--sr:0',
-      imgs: ['photo-m19113721-1200.webp', 'photo-m19113729-1200.webp'],
-      desk: () => `
-        <div class="ss-pic m-photo" style="--k:0">${pic('photo-m19113721-1200.webp', '62% 50%', 'hands')}</div>
-        <div class="m-top" style="--k:0"><span>Metallbau-Meisterbetrieb in Duisburg · Mo–Fr 7–17 Uhr</span><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Antwort innerhalb von 24 Stunden</span></div>
-        <div class="ss-nav" style="--k:1"><b class="ss-logo">Brandt<small>Metallbau</small></b><span class="ss-links"><span>Leistungen</span><span>Referenzen</span><span>Über uns</span><span>Karriere</span><span>Kontakt</span></span><span class="m-call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Jetzt anrufen</span></div>
-        <div class="m-copy" style="--k:2">
-          <small class="m-eye">Maßanfertigung aus der eigenen Schmiede</small>
-          <h4>Geländer, Tore, Treppen. <em>Aus Duisburg.</em></h4>
-          <p>Wir planen, schmieden und montieren selbst – für Haus, Hof und Betrieb in Duisburg und Umgebung.</p>
-          <div class="m-ask">Was soll gebaut werden?</div>
-          <div class="m-tiles"><span class="m-tile">Geländer</span><span class="m-tile">Tor &amp; Zaun</span><span class="m-tile">Treppe</span><span class="m-tile">Reparatur</span></div>
-          <div class="m-acts"><span class="ss-btn"><svg viewBox="0 0 24 24"><path d="M5 7h1a2 2 0 0 0 2-2 1 1 0 0 1 1-1h6a1 1 0 0 1 1 1 2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2"/><circle cx="12" cy="13" r="3"/></svg>Anfrage mit Foto senden</span><span class="m-ghost"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Jetzt anrufen</span></div>
-          <div class="m-risk"><span>Aufmaß vor Ort kostenlos</span><span>Festpreis vor Auftrag</span></div>
-        </div>
-        <div class="m-trust" style="--k:3"><span><b>4,9 <i>★★★★★</i></b>87 Google-Bewertungen</span><span><b>24 h</b>bis zur Antwort</span><span><b>Eigene</b>Schmiede &amp; Montage</span><span><b>Festpreis</b>vor Auftrag</span></div>`,
-      phone: () => `
-        <div class="ss-pic m-photo" style="--k:0">${pic('photo-m19113729-1200.webp', '50% 40%', 'hands')}</div>
-        <div class="ss-nav" style="--k:1"><b class="ss-logo">Brandt<small>Metallbau</small></b><span class="m-call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span class="ss-burger"><i></i><i></i></span></div>
-        <div class="m-copy" style="--k:2">
-          <small class="m-eye">Metallbau-Meisterbetrieb</small>
-          <h4>Geländer, Tore, Treppen. <em>Aus Duisburg.</em></h4>
-          <p>Maßgefertigt in unserer Schmiede. Antwort in 24 Stunden.</p>
-          <div class="m-ask">Was soll gebaut werden?</div>
-          <div class="m-tiles"><span class="m-tile">Geländer</span><span class="m-tile">Tor &amp; Zaun</span><span class="m-tile">Treppe</span><span class="m-tile">Reparatur</span></div>
-          <div class="m-acts"><span class="ss-btn"><svg viewBox="0 0 24 24"><path d="M5 7h1a2 2 0 0 0 2-2 1 1 0 0 1 1-1h6a1 1 0 0 1 1 1 2 2 0 0 0 2 2h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2"/><circle cx="12" cy="13" r="3"/></svg>Anfrage mit Foto senden</span></div>
-          <div class="m-risk"><span>Aufmaß kostenlos</span><span>4,9 ★ bei Google</span></div>
-        </div>
-        <div class="m-sticky" style="--k:3"><span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Jetzt anrufen</span><span><svg viewBox="0 0 24 24"><path d="m3 21 1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>WhatsApp</span></div>`
-    },
     eis: {
       url: 'eisbar-muelheim.de', name: 'Café EisBar', title: 'Italienisches Eis direkt an der Ruhr in Mülheim',
       vars: '--sb:#F6F0E3;--si:#3B241D;--sa:#19C6DA;--so:#2B1A14;--sf:var(--font);--sr:999px',
@@ -2586,67 +1890,8 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
           </div>
         </div>
         <div class="e-head" style="--k:0">${EIS.brand}<span class="e-menu">Menü</span></div>`
-    },
-    hotel: {
-      url: 'fjordhus-lofoten.no', name: 'Fjordhus', title: 'Schlafen, wo die Sonne nicht untergeht.',
-      vars: '--sb:#FFFFFF;--si:#1B2B3A;--sa:#A8322D;--sf:var(--font-display)',
-      imgs: ['photo-c392-960.webp', 'photo-m61847874-500.webp', 'photo-m61665613-500.webp'],
-      desk: () => `
-        <div class="ss-pic f-photo" style="--k:0">${pic('photo-c392-960.webp', '50% 55%', 'landscape')}</div>
-        <div class="ss-nav" style="--k:1"><b class="ss-logo">Fjordhus</b><span class="ss-links"><span>Zimmer</span><span>Frühstück</span><span>Anreise</span></span></div>
-        <div class="f-head" style="--k:2"><h4>Schlafen, wo die Sonne <b>nicht untergeht.</b></h4></div>
-        <div class="f-book" style="--k:3"><span class="f-field"><small>Anreise</small>20. Juni</span><span class="f-field"><small>Abreise</small>24. Juni</span><span class="f-field"><small>Gäste</small>2</span><span class="ss-btn">Zimmer prüfen</span></div>
-        <div class="f-note" style="--k:4"><span>Sechs Zimmer</span><span>Frühstück inklusive</span><span>Blick aufs Wasser</span></div>`,
-      phone: () => `
-        <div class="ss-pic f-photo" style="--k:0">${pic('photo-c392-960.webp', '60% 55%', 'landscape')}</div>
-        <div class="ss-nav" style="--k:1"><b class="ss-logo">Fjordhus</b><span class="ss-burger"><i></i><i></i></span></div>
-        <div class="f-head" style="--k:2"><h4>Schlafen, wo die Sonne <b>nicht untergeht.</b></h4></div>
-        <div class="f-book" style="--k:3"><span class="f-field"><small>Anreise</small>20.6.</span><span class="f-field"><small>Gäste</small>2</span><span class="ss-btn">Zimmer prüfen</span></div>
-        <div class="f-thumbs" style="--k:4"><div class="ss-pic">${pic('photo-m61847874-500.webp', '70% 60%', 'detail')}</div><div class="ss-pic">${pic('photo-m61665613-500.webp', '50% 50%', 'breakfast')}</div></div>`
     }
   };
-  const scDesk = $('#scDesk'), scPhone = $('#scPhone'), scUrl = $('#scUrl'), scPanel = $('#scPanel');
-  if (scDesk) {
-    const scTabs = $$('.sc-tabs [role="tab"]'), scLens = $('.sc-tabs .lens');
-    const renderSite = key => {
-      const s = SITES[key];
-      scUrl.textContent = s.url;
-      [scDesk, scPhone].forEach(el => { el.setAttribute('style', s.vars); el.className = 'ss s-' + (key === 'handwerk' ? 'smith' : key === 'hotel' ? 'fjord' : 'cafe'); });
-      scDesk.innerHTML = s.desk();
-      scPhone.innerHTML = s.phone();
-      // the desktop sample is a picture for sighted visitors; describe it once for assistive tech
-      scPanel.setAttribute('aria-label', `Beispiel-Website ${s.name}: ${s.title}`);
-      scDesk.setAttribute('aria-hidden', 'true');
-    };
-    let current = 'cafe', swapTimer;
-    const choose = (btn, focus) => {
-      const key = btn.dataset.site;
-      scTabs.forEach(t => { const on = t === btn; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-      scPanel.setAttribute('aria-labelledby', btn.id);
-      moveLens(scLens, btn);
-      if (focus) btn.focus();
-      if (key === current) return;
-      current = key;
-      clearTimeout(swapTimer);
-      if (reduce) { renderSite(key); return; }
-      [scDesk, scPhone].forEach(el => el.classList.add('out'));
-      swapTimer = setTimeout(() => { renderSite(key); [scDesk, scPhone].forEach(el => el.classList.remove('out')); }, 220);
-    };
-    scTabs.forEach(t => t.addEventListener('click', () => choose(t)));
-    $('.sc-tabs').addEventListener('keydown', e => {
-      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
-      e.preventDefault();
-      const i = scTabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
-      const n = e.key === 'Home' ? 0 : e.key === 'End' ? scTabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : scTabs.length - 1)) % scTabs.length;
-      choose(scTabs[n], true);
-    });
-    renderSite('cafe');
-    const warm = () => Object.values(SITES).forEach(s => s.imgs.forEach(f => { const i = new Image(); i.src = 'assets/img/' + f; }));
-    'requestIdleCallback' in window ? requestIdleCallback(warm) : setTimeout(warm, 1500);
-    moveLens(scLens, scTabs[0]);
-    addEventListener('resize', () => { scLens._x = null; moveLens(scLens, scTabs.find(t => t.getAttribute('aria-selected') === 'true')); });
-    if (document.fonts) document.fonts.ready.then(() => { scLens._x = null; moveLens(scLens, scTabs.find(t => t.getAttribute('aria-selected') === 'true')); });
-  }
 
   /* ───── Intro-Film: eine Suche am Handy, wie eine Bildschirmaufnahme ───── */
   // Runs on its own clock so pause/resume freezes the whole scene; it only plays while on screen.
@@ -2868,7 +2113,7 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
 
     playBtn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
     document.addEventListener('visibilitychange', sync);
-    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: .3 }).observe(fm);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: .15 }).observe(fm);
 
     if (reduce) {
       // no autoplay: show the last frame; the play button starts the film on request
@@ -2988,15 +2233,9 @@ footer .credits a{text-decoration:underline;text-underline-offset:2px;text-decor
   const v = id => Number(document.getElementById(id).value);
   const set = (id, t) => { document.getElementById(id).textContent = t; };
   const update = () => {
-    const kunden = v('cKunde') * v('cVerlust') * 12;
-    const zeit = v('cStunden') * 52 * v('cWert');
     set('oKunde', fmt(v('cKunde')));
     set('oVerlust', String(v('cVerlust')));
-    set('oStunden', v('cStunden') + ' h');
-    set('oWert', fmt(v('cWert')));
-    set('oSumKunden', fmt(kunden));
-    set('oSumZeit', fmt(zeit));
-    set('oSumme', fmt(kunden + zeit));
+    set('oSumme', fmt(v('cKunde') * v('cVerlust') * 12));
   };
   calc.addEventListener('input', update);
   update();

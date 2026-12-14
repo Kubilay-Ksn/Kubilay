@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arbeiten · KSKN Studio</title>
+<meta name="description" content="Websites und Entwürfe von KSKN Studio für Betriebe aus Duisburg und Mülheim.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" id="themeColor">
+<script>
+document.documentElement.classList.replace('no-js','js');
+/* Darstellung: "auto" folgt dem Gerät, "light"/"dark" ist die gespeicherte Wahl */
+(function(){
+  var KEY='kskn-theme',d=document.documentElement,m=matchMedia('(prefers-color-scheme: dark)'),p='auto';
+  try{p=localStorage.getItem(KEY)||'auto'}catch(e){}
+  function apply(){
+    var t=p==='auto'?(m.matches?'dark':'light'):p;
+    d.setAttribute('data-theme',t);d.setAttribute('data-pref',p);d.style.colorScheme=t;
+    var tc=document.getElementById('themeColor');if(tc)tc.content=t==='dark'?'#000000':'#ffffff';
+  }
+  apply();
+  if(m.addEventListener)m.addEventListener('change',function(){if(p==='auto')apply()});
+  window.__theme={
+    get:function(){return p},
+    resolve:function(n){return n==='auto'?(m.matches?'dark':'light'):n},
+    set:function(n){p=n;try{n==='auto'?localStorage.removeItem(KEY):localStorage.setItem(KEY,n)}catch(e){}apply()}
+  };
+})();
+</script>
+<style>
+/* Farben, Kopfleiste und Fußzeile sind aus index.html übernommen. Änderungen dort hier nachziehen. */
+:root{
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue","Segoe UI Variable Text","Segoe UI",Roboto,Arial,sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","Segoe UI Variable Display","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+
+  --bg:#FFFFFF;
+  --bg-alt:#F5F5F7;
+  --card:#F5F5F7;
+  --card-alt:#FFFFFF;
+  --label:#1D1D1F;
+  --label-2:#6E6E73;
+  --label-3:#86868B;
+  --sep:rgba(0,0,0,.1);
+  --fill:rgba(0,0,0,.05);
+  --accent:#00718F;
+  --accent-hover:#005B73;
+  --on-accent:#FFFFFF;
+  --red:#D70015;
+  --green:#248A3D;
+  --g1:#0087A8;--g2:#2F5BFF;--g3:#7B3FF2;
+  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+  --shadow-lift:0 2px 6px rgba(0,0,0,.05),0 24px 60px rgba(0,0,0,.12);
+  --aurora-op:.42;
+
+  /* Liquid Glass (functional layer only) */
+  --glass-bg:rgba(255,255,255,.52);
+  --glass-solid:#FBFBFD;
+  --glass-shadow:0 10px 40px rgba(0,0,0,.10),0 1px 3px rgba(0,0,0,.06),inset 0 1px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.3);
+  --rim-a:rgba(255,255,255,1);
+  --rim-b:rgba(255,255,255,.2);
+  --rim-c:rgba(0,0,0,.06);
+  --sheen:rgba(255,255,255,.6);
+  --lens:rgba(0,0,0,.07);
+  --edge:rgba(255,255,255,.7);
+  --thumb:#FFFFFF;
+
+  --r-sm:12px;--r-md:20px;--r-lg:28px;--r-xl:36px;
+  --ease-out:cubic-bezier(.22,1,.36,1);
+  --ease-ios:cubic-bezier(.32,.72,0,1);
+  --spring:cubic-bezier(.34,1.45,.55,1);
+  --wrap:1120px;
+  --gutter:max(20px,env(safe-area-inset-left));
+}
+@supports (transition-timing-function:linear(0,1)){
+  :root{--spring:linear(0,.0088 1.1%,.0352 2.3%,.1426 5%,.3183 8.1%,.5296 11.4%,.7339 14.9%,.8968 18.3%,1.0089 22%,1.0726 26%,1.0907 30.3%,1.0844 33.1%,1.0652 36.2%,1.0214 42.4%,.9905 52.1%,.9877 56.6%,.9918 64.3%,1.0008 77.6%,1)}
+}
+:root[data-theme="dark"]{
+    --thumb:rgba(255,255,255,.2);
+    --bg:#000000;
+    --bg-alt:#0E0E10;
+    --card:#1C1C1E;
+    --card-alt:#1C1C1E;
+    --label:#F5F5F7;
+    --label-2:#A1A1A6;
+    --label-3:#8E8E93;
+    --sep:rgba(255,255,255,.12);
+    --fill:rgba(255,255,255,.08);
+    --accent:#40DCF5;
+    --accent-hover:#7AE7F8;
+    --on-accent:#000000;
+    --red:#FF6961;
+    --green:#30D158;
+    --g1:#40DCF5;--g2:#6E95FF;--g3:#B18CFF;
+    --shadow-card:0 0 0 1px rgba(255,255,255,.04);
+    --shadow-lift:0 0 0 1px rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.6);
+    --aurora-op:.34;
+
+    --glass-bg:rgba(28,28,32,.48);
+    --glass-solid:#1C1C1E;
+    --glass-shadow:0 10px 40px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4),inset 0 1px 1px rgba(255,255,255,.16),inset 0 -1px 1px rgba(255,255,255,.04);
+    --rim-a:rgba(255,255,255,.5);
+    --rim-b:rgba(255,255,255,.06);
+    --rim-c:rgba(255,255,255,.14);
+    --sheen:rgba(255,255,255,.12);
+    --lens:rgba(255,255,255,.13);
+    --edge:rgba(0,0,0,.6);
+}
+
+/* ═══════ Base ═══════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{
+  background:var(--bg);color:var(--label);
+  font:400 17px/1.47 var(--font);letter-spacing:-.022em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overflow-x:clip;
+}
+img,svg{display:block}
+a{color:inherit}
+.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.section{padding:clamp(5rem,11vw,9.5rem) 0;position:relative}
+.alt{background:var(--bg-alt);--card:var(--card-alt)}
+
+/* ═══════ Liquid Glass ═══════ */
+.glass{
+  --gb:16px;
+  position:relative;isolation:isolate;
+  background:var(--glass-bg);
+  -webkit-backdrop-filter:blur(var(--gb)) saturate(1.9);
+  backdrop-filter:blur(var(--gb)) saturate(1.9);
+  box-shadow:var(--glass-shadow);
+}
+/* rim light: bright top-left, catch light bottom-right */
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:linear-gradient(155deg,var(--rim-a) 0%,var(--rim-b) 26%,var(--rim-c) 52%,var(--rim-b) 76%,var(--rim-a) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+/* interactive sheen that follows the pointer */
+.glass::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(160px circle at var(--mx,50%) var(--my,0%),var(--sheen),transparent 70%);
+  opacity:0;transition:opacity .5s var(--ease-out);
+}
+.glass:hover::after{opacity:1}
+.glass > *{position:relative;z-index:3}
+@media (prefers-reduced-transparency:reduce){
+  .glass{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .edge{display:none}
+}
+@media (prefers-contrast:more){
+  .glass{background:var(--glass-solid);box-shadow:0 0 0 1.5px var(--label)}
+  .glass::before,.glass::after{display:none}
+  .card{box-shadow:0 0 0 1.5px var(--sep)}
+}
+
+/* Scroll edge effect */
+.edge{position:fixed;left:0;right:0;z-index:80;pointer-events:none}
+.edge-top{top:0;height:96px;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  background:linear-gradient(var(--edge),transparent);
+  -webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent);
+  opacity:0;transition:opacity .4s}
+.scrolled .edge-top{opacity:1}
+.edge-bottom{bottom:0;height:120px;display:none;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  background:linear-gradient(transparent,var(--edge));
+  -webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)}
+
+/* ═══════ Buttons ═══════ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45em;
+  min-height:50px;padding:0 1.6rem;border-radius:999px;border:0;cursor:pointer;
+  font:600 1.0625rem/1 var(--font);letter-spacing:-.016em;text-decoration:none;white-space:nowrap;
+  transition:transform .55s var(--spring),background-color .25s,color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.95);transition-duration:.15s}
+.btn .icon{font-size:1.05em;transition:transform .5s var(--spring)}
+.btn:hover .icon-go{transform:translateX(3px)}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-glass{color:var(--label)}
+.btn-sm{min-height:38px;padding:0 1.1rem;font-size:.9375rem}
+.btn > *{position:relative;z-index:3}
+
+/* ═══════ Top bar ═══════ */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:100;padding:12px var(--gutter) 0;pointer-events:none}
+.topbar-inner{
+  pointer-events:auto;margin:0 auto;max-width:1060px;height:58px;border-radius:999px;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 9px 0 10px;
+  transition:max-width .7s var(--ease-ios),height .5s var(--ease-ios),transform .7s var(--ease-ios);
+}
+.scrolled .topbar-inner{max-width:960px;height:52px}
+.top-right{display:flex;align-items:center;gap:8px}
+
+/* ═══════ Theme switch (segmented control) ═══════ */
+.theme-seg{position:relative;display:flex;padding:3px;border-radius:999px;background:var(--fill)}
+.theme-seg button{
+  position:relative;z-index:1;width:34px;height:32px;border:0;border-radius:999px;background:none;cursor:pointer;
+  display:grid;place-items:center;color:var(--label-2);font-size:1.0625rem;transition:color .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.theme-seg button:hover,.theme-seg button[aria-checked="true"]{color:var(--label)}
+.theme-seg button .icon{transition:transform .5s var(--spring)}
+.theme-seg button:active .icon{transform:scale(.82)}
+.theme-seg button[aria-checked="true"] .icon{transform:rotate(-12deg) scale(1.05)}
+.theme-seg .lens{top:3px;height:calc(100% - 6px);background:var(--thumb);box-shadow:0 1px 4px rgba(0,0,0,.14),0 0 0 .5px rgba(0,0,0,.04)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:1.0625rem;letter-spacing:-.02em;padding:6px;border-radius:999px;position:relative;z-index:3}
+.brand-mark{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(145deg,#40DCF5,#2F5BFF 60%,#7B3FF2);color:#fff;font-size:1rem;font-weight:800;letter-spacing:-.04em;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),0 2px 6px rgba(47,91,255,.35);
+}
+.toplinks{position:relative;display:flex;gap:2px;z-index:3}
+.toplinks a{position:relative;z-index:1;padding:0 15px;height:38px;display:flex;align-items:center;border-radius:999px;font-size:.9375rem;font-weight:500;text-decoration:none;color:var(--label);opacity:.8;transition:opacity .25s}
+.toplinks a:hover,.toplinks a[aria-current]{opacity:1}
+.lens{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;background:var(--lens);transform-origin:left center;opacity:0;transition:opacity .35s;pointer-events:none}
+.lens.on{opacity:1}
+
+/* ═══════ Tab bar (mobile) ═══════ */
+.tabbar{
+  position:fixed;z-index:100;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  width:min(calc(100% - 28px),440px);height:66px;border-radius:999px;padding:5px;
+  display:none;grid-template-columns:repeat(4,1fr);
+  transition:height .5s var(--ease-ios),width .6s var(--ease-ios);
+}
+.tabbar a{
+  position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border-radius:999px;text-decoration:none;color:var(--label);font-size:.6875rem;font-weight:600;letter-spacing:0;
+  -webkit-tap-highlight-color:transparent;transition:color .3s;
+}
+.tabbar a .icon{font-size:1.5rem;transition:transform .5s var(--spring)}
+.tabbar a:active .icon{transform:scale(.86)}
+.tabbar a[aria-current]{color:var(--accent)}
+.tabbar a span{transition:opacity .3s,max-height .45s var(--ease-ios);max-height:14px;overflow:hidden}
+.tabbar .lens{top:5px;left:0;height:calc(100% - 10px)}
+.tabbar.min{height:52px;width:min(calc(100% - 80px),340px)}
+.tabbar.min a span{opacity:0;max-height:0}
+
+
+/* ═══════ Arbeiten ═══════ */
+main .section{padding-top:clamp(7.5rem,12vw,10rem)}
+.duo{font:700 clamp(2rem,4.2vw,3.375rem)/1.1 var(--font-display);letter-spacing:-.032em;max-width:1000px;text-wrap:balance;margin-bottom:clamp(2.2rem,4vw,3.2rem)}
+.duo span{color:var(--label-3)}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.4rem,2.6vw,2rem)}
+.work{display:block;color:inherit;text-decoration:none}
+.work-pic{display:block;overflow:hidden;border-radius:var(--r-md);box-shadow:0 0 0 1px var(--sep),var(--shadow-card);margin-bottom:1.1rem}
+.work-pic img{width:100%;height:auto;transition:transform .9s var(--ease-out)}
+a.work:hover .work-pic img{transform:scale(1.03)}
+.work h2{font:700 1.375rem/1.2 var(--font-display);letter-spacing:-.026em}
+.work p{color:var(--label-2);margin:.2rem 0 .7rem}
+.work-go{display:flex;align-items:center;gap:.15rem;min-height:28px;font-weight:600;font-size:1rem;color:var(--accent)}
+.work-go b{margin-right:.65rem;padding:.3rem .65rem;border-radius:999px;background:var(--fill);color:var(--label);font-size:.8125rem;line-height:1.1}
+.next{margin-top:clamp(3.5rem,7vw,6rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid var(--sep);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.4rem}
+.next h2{font:700 clamp(1.5rem,2.6vw,2.125rem)/1.15 var(--font-display);letter-spacing:-.03em;text-wrap:balance}
+.toplinks a[aria-current],.tabbar a[aria-current]{background:var(--lens)}
+.theme-seg button[aria-checked="true"]{background:var(--thumb);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+footer{background:var(--bg-alt);border-top:1px solid var(--sep);font-size:.8125rem;color:var(--label-2)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+footer nav{display:flex;gap:1.6rem}
+footer .theme-seg button{width:44px;height:38px}
+footer a{text-decoration:none;color:var(--label-2);transition:color .2s}
+footer a:hover{color:var(--label)}
+@media (max-width:1080px){
+  .toplinks{display:none}
+  .tabbar{display:grid}
+  .edge-bottom{display:block}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:900px){
+  .works{grid-template-columns:minmax(0,1fr);gap:2.6rem;max-width:620px}
+}
+@media (max-width:760px){
+  .topbar-inner{height:54px;padding-left:6px}
+  .scrolled .topbar-inner{max-width:100%}
+  .btn-sm{min-height:44px;padding:0 .95rem}
+}
+@media (max-width:359px){.top-right .btn{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+
+/* ═══════ Farben wie auf der Startseite ═══════ */
+:root{--accent:#0071E3;--accent-hover:#0077ED;--on-accent:#FFFFFF;--g1:#0071E3;--g2:#0071E3;--g3:#0071E3;--aurora-op:0}
+:root[data-theme="dark"]{--accent:#2997FF;--accent-hover:#47A6FF;--on-accent:#FFFFFF;--g1:#2997FF;--g2:#2997FF;--g3:#2997FF;--aurora-op:0}
+.brand-mark{background:var(--label);color:var(--bg);box-shadow:none}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v10.5a1 1 0 0 0 1 1H10v-5.5h4v5.5h3.5a1 1 0 0 0 1-1V9"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-bubble" viewBox="0 0 24 24"><path d="M12 3.5c-5 0-9 3.4-9 7.6 0 2.4 1.3 4.5 3.3 5.9L5.6 20.5l4.2-2c.7.1 1.4.2 2.2.2 5 0 9-3.4 9-7.6S17 3.5 12 3.5z"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1l7.9 7.9a1.4 1.4 0 0 1 0 2l-7.1 7.1a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.6A8.5 8.5 0 1 1 9.4 4a6.8 6.8 0 0 0 10.6 10.6z"/></symbol>
+    <symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="edge edge-top" aria-hidden="true"></div>
+<div class="edge edge-bottom" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner glass">
+    <a class="brand" href="index.html#home" aria-label="KSKN Studio, zur Startseite">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-name">KSKN Studio</span>
+    </a>
+    <nav class="toplinks" aria-label="Hauptnavigation">
+      <a href="index.html#preise">Preise</a>
+      <a href="index.html#about">Über mich</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="arbeiten.html" aria-current="page">Arbeiten</a>
+    </nav>
+    <div class="top-right">
+      <a href="index.html#kontakt" class="btn btn-primary btn-sm">Website anfragen</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════ Tab bar (Liquid Glass, mobile) ═══════ -->
+<nav class="tabbar glass" aria-label="Bereiche">
+  <a href="index.html#home"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg><span>Start</span></a>
+  <a href="index.html#preise"><svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>Preise</span></a>
+  <a href="arbeiten.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Arbeiten</span></a>
+  <a href="index.html#kontakt"><svg class="icon" aria-hidden="true"><use href="#i-bubble"/></svg><span>Kontakt</span></a>
+</nav>
+
+<main>
+
+<section class="section" id="arbeiten">
+  <div class="wrap">
+    <h1 class="duo">Arbeiten. <span>Websites für Betriebe aus Duisburg und Mülheim.</span></h1>
+    <div class="works">
+      <a class="work" href="https://arabatabau.de/" target="_blank" rel="noopener">
+        <span class="work-pic"><img src="assets/img/arbeit-arabata-960.webp" width="960" height="600" alt="Startseite von Arabata Bau mit den Leistungen Abbruch und Trockenbau"></span>
+        <h2>Arabata Bau</h2>
+        <p>Abbruch und Trockenbau, Duisburg</p>
+        <span class="work-go"><b>Online</b>Website ansehen<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></span>
+      </a>
+      <a class="work" href="https://kubilay-ksn.github.io/eisbar-muelheim/" target="_blank" rel="noopener">
+        <span class="work-pic"><img src="assets/img/arbeit-eisbar-960.webp" width="960" height="600" alt="Startseite für das Café EisBar mit Foto der Terrasse an der Ruhr"></span>
+        <h2>Café EisBar</h2>
+        <p>Eiscafé an der Ruhrpromenade, Mülheim</p>
+        <span class="work-go"><b>Entwurf</b>Entwurf ansehen<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></span>
+      </a>
+      <!-- Waschpark: noch nicht online, deshalb ohne Link -->
+      <article class="work">
+        <span class="work-pic"><img src="assets/img/arbeit-waschpark-960.webp" width="960" height="600" alt="Startseite für den Waschpark Walsum mit Anrufknopf, Öffnungszeiten und Leistungen"></span>
+        <h2>Waschpark Walsum</h2>
+        <p>Autowäsche und Werkstatt, Duisburg</p>
+        <span class="work-go"><b>Entwurf</b></span>
+      </article>
+    </div>
+    <div class="next">
+      <h2>So eine Seite für deinen Betrieb?</h2>
+      <a href="index.html#kontakt" class="btn btn-primary"><span>Website anfragen</span><svg class="icon icon-go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 KSKN Studio · Alle Rechte vorbehalten</div>
+    <nav aria-label="Rechtliches">
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <div class="theme-seg" role="radiogroup" aria-label="Darstellung">
+      <button type="button" role="radio" data-opt="auto" aria-checked="false" aria-label="Automatisch (wie Gerät)" title="Automatisch (wie Gerät)"><svg class="icon" aria-hidden="true"><use href="#i-auto"/></svg></button>
+      <button type="button" role="radio" data-opt="light" aria-checked="false" aria-label="Hell" title="Hell"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" role="radio" data-opt="dark" aria-checked="false" aria-label="Dunkel" title="Dunkel"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const onScroll = () => document.documentElement.classList.toggle('scrolled', scrollY > 24);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const btns = Array.from(document.querySelectorAll('.theme-seg button'));
+  const mark = () => btns.forEach(b => { const on = b.dataset.opt === window.__theme.get(); b.setAttribute('aria-checked', on); b.tabIndex = on ? 0 : -1; });
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => { window.__theme.set(b.dataset.opt); mark(); });
+    b.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? btns.length - 1 : 0;
+      if (!d) return;
+      e.preventDefault(); const n = btns[(i + d) % btns.length]; n.click(); n.focus();
+    });
+  });
+  mark();
+})();
+</script>
+</body>
+</html>
