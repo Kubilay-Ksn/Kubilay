@@ -289,6 +289,10 @@ footer a:hover{color:var(--label)}
 :root{--accent:#0071E3;--accent-hover:#0077ED;--on-accent:#FFFFFF;--g1:#0071E3;--g2:#0071E3;--g3:#0071E3;--aurora-op:0}
 :root[data-theme="dark"]{--accent:#2997FF;--accent-hover:#47A6FF;--on-accent:#FFFFFF;--g1:#2997FF;--g2:#2997FF;--g3:#2997FF;--aurora-op:0}
 .brand-mark{background:var(--label);color:var(--bg);box-shadow:none}
+/* Logo */
+.brand-mark{width:63px;height:28px;flex:none;border-radius:0;box-shadow:none;background:url(assets/img/kskn-logo.webp) center/contain no-repeat}
+[data-theme="dark"] .brand-mark{background-image:url(assets/img/kskn-logo-dunkel.webp)}
+.brand-name{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -313,7 +317,7 @@ footer a:hover{color:var(--label)}
 <header class="topbar">
   <div class="topbar-inner glass">
     <a class="brand" href="index.html#home" aria-label="KSKN Studio, zur Startseite">
-      <span class="brand-mark" aria-hidden="true">K</span>
+      <span class="brand-mark" aria-hidden="true"></span>
       <span class="brand-name">KSKN Studio</span>
     </a>
     <nav class="toplinks" aria-label="Hauptnavigation">
