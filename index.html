@@ -1235,6 +1235,14 @@ footer a:hover{color:var(--label)}
 .plan .btn{width:100%}
 .btn-quiet{background:var(--fill);color:var(--label)}
 .btn-quiet:hover{background:color-mix(in srgb,var(--label) 12%,transparent)}
+.scene{max-width:640px;margin:clamp(2.2rem,4vw,3rem) auto 0;text-align:center}
+.scene p{font-size:1.125rem;line-height:1.5;color:var(--label-2);margin-bottom:1.5rem;text-wrap:pretty}
+.promises{margin-top:clamp(2.2rem,4vw,3rem)}
+.promises h3{font:700 1.375rem/1.2 var(--font-display);letter-spacing:-.026em;margin-bottom:1rem}
+.checks{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2rem}
+.checks li{display:flex;gap:.65rem;align-items:flex-start;line-height:1.4;letter-spacing:-.016em}
+.checks .icon{flex:none;width:1.15rem;height:1.15rem;margin-top:.12rem;color:var(--green);stroke-width:2.4}
+@media (max-width:760px){.checks{grid-template-columns:minmax(0,1fr)}}
 .plan ul{list-style:none;display:grid;gap:.75rem;margin-top:1.5rem}
 .plan li{display:flex;gap:.65rem;align-items:flex-start;font-size:1rem;line-height:1.4;letter-spacing:-.016em}
 .plan li .icon{width:1.15rem;height:1.15rem;margin-top:.12rem;color:var(--green);stroke-width:2.4}
@@ -1583,24 +1591,28 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 90
 <!-- ═══════ Problem ═══════ -->
 <section class="section" id="problem" data-tab="">
   <div class="wrap">
-    <h2 class="duo reveal">Woran es meistens hängt. <span>Erkennst du dich wieder?</span></h2>
-    <p class="lead duo-lead reveal">7 von 10 Deutschen erwarten, dass ein Café oder Restaurant eine Website hat (<a class="src" href="https://www.bitkom.org/Presse/Presseinformation/Restaurants-und-Cafes-Online-Bewertungen-entscheidend" target="_blank" rel="noopener">Bitkom, 2024</a>). Fehlt sie, ist sie veraltet oder läuft alles übers Telefon, kostet dich das Kunden und Zeit.</p>
+    <h2 class="duo reveal">Dienstagabend, 20 Uhr. <span>Jemand sucht dich.</span></h2>
+    <p class="lead duo-lead reveal">Jemand in Duisburg braucht, was du machst. Er nimmt sein Handy und sucht.</p>
     <div class="routers">
       <article class="router reveal">
         <div class="tile red" aria-hidden="true"><svg class="icon"><use href="#i-eye"/></svg></div>
-        <h3>Online nicht zu finden.</h3>
-        <p>Keine Website, oder eine, die bei Google niemand findet. Wer in deiner Stadt sucht, was du anbietest, landet bei anderen – und du merkst es nicht einmal.</p>
+        <h3>Er findet dich nicht.</h3>
+        <p>Keine Seite, oder eine, die erst weit unten steht. Er ruft den an, der oben steht.</p>
       </article>
       <article class="router reveal" style="--d:1">
         <div class="tile orange" aria-hidden="true"><svg class="icon"><use href="#i-bubble"/></svg></div>
-        <h3>Alt, langsam, unglaubwürdig.</h3>
-        <p>Veraltetes Design, auf dem Handy verrutscht, kein klarer Weg zur Anfrage. Besucher klicken nach Sekunden zurück – und vertrauen dem, der moderner aussieht.</p>
+        <h3>Er findet dich und geht wieder.</h3>
+        <p>Alt, springt auf dem Handy, und wo er anfragen soll, sieht er nicht. Ein Daumen-Wisch, und er ist beim Nächsten.</p>
       </article>
       <article class="router reveal" style="--d:2">
         <div class="tile violet" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></div>
-        <h3>Dein Feierabend gehört dem Papierkram.</h3>
-        <p>Dieselben Fragen am Telefon, Termine auf Zetteln, Rückrufe und Angebote nach Feierabend. Stunden pro Woche für Arbeit, die längst automatisch laufen könnte.</p>
+        <h3>Du erfährst es nie.</h3>
+        <p>Kein Anruf, keine Nachricht. Du denkst, es war ruhig. Dabei ging die Anfrage woanders hin.</p>
       </article>
+    </div>
+    <div class="scene">
+      <p class="reveal">Jetzt mit deiner eigenen Seite: Er findet dich, sieht auf dem Handy sofort, was du machst, und tippt auf WhatsApp. Sofort kommt eine Antwort: Nachricht angekommen, du meldest dich. Du stehst gerade auf der Leiter, egal. Er weiß Bescheid und wartet. Der Auftrag bleibt bei dir.</p>
+      <a class="btn btn-primary reveal" href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20m%C3%B6chte%20eine%20Website%20f%C3%BCr%20meinen%20Betrieb.%20K%C3%B6nnen%20wir%20kurz%20sprechen%3F">So eine Seite will ich</a>
     </div>
   </div>
 </section>
@@ -1608,12 +1620,26 @@ main > section:not(.hero){content-visibility:auto;contain-intrinsic-size:auto 90
 <!-- ═══════ Ablauf ═══════ -->
 <section class="section alt" id="ablauf" data-tab="">
   <div class="wrap">
-    <h2 class="duo reveal">So läuft’s ab. <span>Du schickst, ich baue, du gibst frei.</span></h2>
+    <h2 class="duo reveal">Dein Aufwand: ein paar Fotos. <span>Den Rest mache ich.</span></h2>
+    <p class="lead duo-lead reveal">Online geht deine Seite erst, wenn du zustimmst.</p>
     <ol class="steps">
-      <li class="reveal"><h3>Du schickst mir Infos und Fotos.</h3><p>Per WhatsApp, wann es dir passt, auch abends. Dazu, was dir wichtig ist.</p></li>
-      <li class="reveal" style="--d:1"><h3>Ich baue deine Website.</h3><p>Konzept, Design, Texte, Technik und Google mache ich. Auf Wunsch laufen Anfragen, Termine und Erinnerungen danach automatisch.</p></li>
-      <li class="reveal" style="--d:2"><h3>Du gibst sie frei.</h3><p>Du siehst die fertige Seite und sagst, was du ändern willst. Online geht sie erst, wenn du zustimmst.</p></li>
+      <li class="reveal"><h3>Du schickst Fotos und Infos.</h3><p>Per WhatsApp, auch abends. Mehr brauche ich von dir nicht.</p></li>
+      <li class="reveal" style="--d:1"><h3>Ich baue alles.</h3><p>Texte, Design, Technik und Google. Bei einer einfachen Seite siehst du den ersten Entwurf 7 Tage, nachdem du mir Fotos und Infos geschickt hast.</p></li>
+      <li class="reveal" style="--d:2"><h3>Du sagst Ja oder was anders soll.</h3><p>Erst nach deinem Ja geht sie online.</p></li>
     </ol>
+    <div class="promises">
+      <h3 class="reveal">Darauf kannst du dich verlassen</h3>
+      <ul class="checks reveal">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Online erst nach deinem Ja</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Fester Preis vor dem Start</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Antwort in 24 Stunden (werktags)</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Einfache Seite: erster Entwurf 7 Tage nach Fotos und Infos</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Zwei Änderungsrunden inklusive</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Domain und Inhalte gehören dir, Wechsel jederzeit</span></li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Gefällt dir der erste Entwurf nicht, zahlst du nichts</span></li>
+      </ul>
+    </div>
+    <div class="scene"><a class="btn btn-primary reveal" href="https://wa.me/491785584692?text=Hallo%20Kubilay%2C%20ich%20schicke%20dir%20Fotos%20und%20Infos%20f%C3%BCr%20meine%20Website.">Fotos per WhatsApp schicken</a></div>
   </div>
 </section>
 
